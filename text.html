@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Links, Buttons, and Images Example</title>
+    <style>
+        button {
+            margin: 5px;
+            padding: 10px 20px;
+        }
+
+        img {
+            width: 200px;
+            height: 150px;
+            margin: 10px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Accessible and Broken Links, Buttons & Images</h1>
+
+    <h2>Accessible Links</h2>
+    <ul>
+        <li><a href="https://www.google.com">Google</a></li>
+        <li><a href="https://www.wikipedia.org">Wikipedia</a></li>
+        <li><a href="https://www.openai.com">OpenAI</a></li>
+        <li><a href="https://www.github.com">GitHub</a></li>
+    </ul>
+
+    <h2>Broken or Inaccessible Links</h2>
+    <ul>
+        <li><a href="https://www.thiswebsitedoesnotexist12345.com">Non-existent Website</a></li>
+        <li><a href="https://www.google.com/thispagedoesnotexist">Invalid Page on Valid Site</a></li>
+        <li><a href="htt://invalidurl.com">Malformed URL</a></li>
+        <li><a href="/localpage.html">Non-existent Local Page</a></li>
+        <li><a href="ftp://example.com/file.txt">Unsupported Protocol (FTP)</a></li>
+    </ul>
+
+    <h2>Working Buttons</h2>
+    <button onclick="alert('This button works!')">Click Me (Works)</button>
+    <button onclick="window.location.href='https://www.openai.com'">Go to OpenAI</button>
+
+    <h2>Non-Working Buttons</h2>
+    <button
+        onclick="alert('Oops! This page does not exist.'); window.location.href='https://www.thispagedoesnotexist12345.com'">Broken
+        Link Button</button>
+    <button onclick="nonExistentFunction()">Non-existent Function</button>
+    <button disabled>Disabled Button</button>
+
+    <h2>Accessible Images</h2>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/320px-PNG_transparency_demonstration_1.png"
+        alt="Accessible Image 1">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Example.jpg/320px-Example.jpg"
+        alt="Accessible Image 2">
+    <img src="https://images.unsplash.com/photo-1602524201075-f5d72a2a0d2e?ixlib=rb-4.0.3&auto=format&fit=crop&w=320&q=80"
+        alt="Accessible Image 3">
+
+
+    <h2>Broken or Inaccessible Images</h2>
+    <img src="https://www.thisimagedoesnotexist12345.com/image1.png" alt="Broken Image 1">
+    <img src="/nonexistentimage.png" alt="Broken Image 2">
+    <img src="htt://invalidimageurl.com/image.png" alt="Broken Image 3">
+
+    <p>This page demonstrates a mix of working and broken links, buttons, and images for testing purposes.</p>
+</body>
+
+</html>

@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Testing Configuration Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .status-pending {
+            background-color: #fbbf24;
+        }
+
+        .status-running {
+            background-color: #3b82f6;
+            animation: pulse 2s infinite;
+        }
+
+        .status-success {
+            background-color: #10b981;
+        }
+
+        .status-error {
+            background-color: #ef4444;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .testing-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 10;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .testing-overlay::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: scan 3s infinite;
+        }
+
+        @keyframes scan {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .summary-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .icon-total {
+            background-color: #f0fdf4;
+            color: #16a34a;
+        }
+
+        .icon-passing {
+            background-color: #f0fdf4;
+            color: #16a34a;
+        }
+
+        .icon-issues {
+            background-color: #fef2f2;
+            color: #dc2626;
+        }
+
+        .icon-running {
+            background-color: #fef3c7;
+            color: #d97706;
+        }
+
+        .iframe-container {
+            width: 100%;
+            height: px;
+            /* Keep the container height as 192px */
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            background: #f3f4f6;
+        }
+
+        .iframe-container iframe {
+            width: 1440px;
+            /* Set to 1440px width */
+            height: 900px;
+            /* Set to 900px height for 16:9 aspect ratio */
+            transform: scale(0.2133);
+            /* Scale down to fit 192px height (192 / 900 = ~0.2133) */
+            transform-origin: top left;
+            border: none;
+            overflow: hidden;
+            display: block;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 font-sans min-h-screen">
+    <div class="container mx-auto p-6 max-w-7xl">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Website Testing Dashboard</h1>
+                <p class="text-gray-600 mt-1">Run and monitor tests for predefined websites</p>
+            </div>
+            <div class="flex gap-3">
+                <button id="runAllTests" onclick="runAllTests()"
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg transition-colors">
+                    Run All Tests
+                </button>
+            </div>
+        </div>
+
+        <!-- Summary Dashboard -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="summary-card">
+                <div class="summary-icon icon-total">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"></path>
+                    </svg>
+                </div>
+                <h3 class="text-sm font-medium text-gray-600 mb-1">Total Sites</h3>
+                <p class="text-2xl font-bold text-gray-900" id="totalSites">0</p>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon icon-passing">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h3 class="text-sm font-medium text-gray-600 mb-1">Passing</h3>
+                <p class="text-2xl font-bold text-green-600" id="passingSites">0</p>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon icon-issues">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z">
+                        </path>
+                    </svg>
+                </div>
+                <h3 class="text-sm font-medium text-gray-600 mb-1">Issues</h3>
+                <p class="text-2xl font-bold text-red-600" id="issuesSites">0</p>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon icon-running">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-sm font-medium text-gray-600 mb-1">Running</h3>
+                <p class="text-2xl font-bold text-yellow-600" id="runningSites">0</p>
+            </div>
+        </div>
+
+        <!-- Website Cards Grid -->
+        <div id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+
+        <!-- Test Results Section -->
+        <div id="testResultsSection" class="mt-8 hidden">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Test Results</h2>
+            <div id="testResultsList" class="space-y-4"></div>
+        </div>
+
+        <!-- Global Status -->
+        <div id="globalStatus" class="mt-8 bg-white rounded-xl p-6 shadow-sm hidden">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Testing Status</h3>
+            <div id="statusList" class="space-y-2"></div>
+        </div>
+    </div>
+
+    <script>
+        // Predefined static website list
+        const predefinedWebsites = [
+            { name: 'Galaincha', url: 'https://galaincha.com.np/' },
+            { name: 'Explorug', url: 'https://home.explorug.com/' },
+            { name: 'Ramro Design', url: 'https://ramrodesigns.com/' },
+            { name: 'Only1Dollar', url: 'https://only1dollardesign.com/' },
+            { name: 'Only Hundred', url: 'https://onlyhundred.com/' },
+            { name: 'My Room Studio', url: 'https://myroom.studio/' },
+            { name: 'My Rug Studio', url: 'https://myrug.studio/' },
+            { name: 'My Mosaic Studio', url: 'https://mymosaic.studio/' },
+            { name: 'My Qart Studio', url: 'https://myqart.studio/' },
+            { name: 'Alternative Technology', url: 'https://alternative.com.np/' }
+        ];
+
+        let websiteConfigs = [];
+        let nextId = 1;
+        let testQueue = [];
+        let isTestRunning = false;
+        let activeTestCount = 0;
+        let maxConcurrentTests = 2;
+
+        window.addEventListener('beforeunload', function (e) {
+            if (isTestRunning || testQueue.length > 0 || activeTestCount > 0) {
+                const message = 'Tests are currently running. Refreshing will stop all active tests. Are you sure you want to leave?';
+                e.preventDefault();
+                e.returnValue = message;
+                return message;
+            }
+        });
+
+        // Initialize static websites on page load
+        window.onload = function () {
+            loadConfiguration();
+            updateSummaryStats();
+            updateGlobalStatus();
+        };
+
+        function initializeWebsiteConfigs() {
+            websiteConfigs = predefinedWebsites.map((site, index) => ({
+                id: nextId++,
+                url: site.url,
+                name: site.name,
+                status: 'pending',
+                lastTested: null,
+                report: null,
+                issues: []
+            }));
+            renderAllCards();
+        }
+
+        function updateSummaryStats() {
+            const totalSites = websiteConfigs.length;
+            const passingSites = websiteConfigs.filter(c => c.status === 'success').length;
+            const issuesSites = websiteConfigs.filter(c => c.status === 'error' || (c.issues && c.issues.length > 0)).length;
+            const runningSites = websiteConfigs.filter(c => c.status === 'running').length;
+
+            document.getElementById('totalSites').textContent = totalSites;
+            document.getElementById('passingSites').textContent = passingSites;
+            document.getElementById('issuesSites').textContent = issuesSites;
+            document.getElementById('runningSites').textContent = runningSites;
+        }
+
+        function updateGlobalStatus() {
+            const globalStatus = document.getElementById('globalStatus');
+            const statusList = document.getElementById('statusList');
+
+            if (testQueue.length > 0 || activeTestCount > 0) {
+                globalStatus.classList.remove('hidden');
+                statusList.innerHTML = '';
+
+                const runningConfigs = websiteConfigs.filter(c => c.status === 'running');
+                runningConfigs.forEach(config => {
+                    const statusItem = document.createElement('div');
+                    statusItem.className = 'flex items-center justify-between p-3 bg-blue-50 rounded-lg border border-blue-200';
+                    statusItem.innerHTML = `
+                        <span class="font-medium text-blue-900">${config.name}</span>
+                        <div class="flex items-center">
+                            <div class="animate-spin rounded-full h-4 w-4 border-2 border-blue-600 border-t-transparent mr-2"></div>
+                            <span class="text-blue-700 font-medium">Running...</span>
+                        </div>
+                    `;
+                    statusList.appendChild(statusItem);
+                });
+
+                testQueue.forEach((testId, index) => {
+                    const config = websiteConfigs.find(c => c.id === testId);
+                    if (config && config.status !== 'running') {
+                        const statusItem = document.createElement('div');
+                        statusItem.className = 'flex items-center justify-between p-3 bg-yellow-50 rounded-lg border border-yellow-200';
+                        statusItem.innerHTML = `
+                            <span class="font-medium text-yellow-900">${config.name}</span>
+                            <div class="flex items-center">
+                                <span class="bg-yellow-200 text-yellow-800 px-2 py-1 rounded-full text-xs font-medium mr-2">
+                                    Position ${index + 1}
+                                </span>
+                                <span class="text-yellow-700">Queued</span>
+                            </div>
+                        `;
+                        statusList.appendChild(statusItem);
+                    }
+                });
+
+                if (statusList.children.length > 0) {
+                    const warningDiv = document.createElement('div');
+                    warningDiv.className = 'mt-4 p-3 bg-orange-50 border border-orange-200 rounded-lg';
+                    warningDiv.innerHTML = `
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-orange-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-orange-800 font-medium">
+                                Tests in progress. Please don't refresh the page or close the browser.
+                            </span>
+                        </div>
+                    `;
+                    statusList.appendChild(warningDiv);
+                }
+            } else {
+                globalStatus.classList.add('hidden');
+            }
+        }
+
+        function updateTestResultsSection() {
+            const testResultsSection = document.getElementById('testResultsSection');
+            const testResultsList = document.getElementById('testResultsList');
+
+            const completedTests = websiteConfigs.filter(c => c.status === 'success' || c.status === 'error');
+
+            if (completedTests.length === 0) {
+                testResultsSection.classList.add('hidden');
+                return;
+            }
+
+            testResultsSection.classList.remove('hidden');
+            testResultsList.innerHTML = '';
+
+            completedTests.forEach(config => {
+                const resultCard = document.createElement('div');
+                resultCard.className = 'bg-white rounded-xl shadow-sm border border-gray-200 p-6';
+
+                const hasIssues = config.issues && config.issues.length > 0;
+                const statusColor = hasIssues ? 'red' : 'green';
+                const statusIcon = hasIssues ?
+                    `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                    </svg>` :
+                    `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                    </svg>`;
+
+                resultCard.innerHTML = `
+                    <div class="border-b border-gray-200 pb-4 mb-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex-1">
+                                <h2 class="text-2xl font-bold text-gray-900 mb-2">Test Report</h2>
+                                <h3 class="text-lg font-bold text-gray-800 mb-1">${config.name}</h3>
+                                <p class="text-sm text-gray-600 mb-3">${config.url}</p>
+                                <div class="flex items-center text-${statusColor}-600">
+                                    ${statusIcon}
+                                    <span class="ml-2 font-medium">
+                                        ${hasIssues ? `${config.issues.length} Issue${config.issues.length > 1 ? 's' : ''} Found` : 'No Issues Found'}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="text-right text-sm text-gray-500">
+                                <p class="font-medium">Tested: ${new Date(config.lastTested).toLocaleDateString()}</p>
+                                <p>${new Date(config.lastTested).toLocaleTimeString()}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-end mb-4">
+                        <button onclick="downloadReport(${config.id})" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors text-sm">
+                            Download Report
+                        </button>
+                    </div>
+                    ${config.report ? `
+                        <div class="bg-gray-900 text-green-400 p-4 rounded-lg text-sm font-mono overflow-x-auto max-h-96 overflow-y-auto">
+                            <pre>${config.report.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
+                        </div>
+                    ` : `
+                        <div class="border-t border-gray-200 pt-4">
+                            <div class="flex items-center text-gray-600">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span class="font-medium text-sm">No detailed report available</span>
+                            </div>
+                        </div>
+                    `}
+                `;
+                testResultsList.appendChild(resultCard);
+            });
+        }
+
+        function downloadReport(id) {
+            const config = websiteConfigs.find(c => c.id === id);
+            if (!config || !config.report) return;
+            const blob = new Blob([config.report], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${config.name.replace(/\s+/g, '_')}_crawl_report.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function renderWebsiteCard(config) {
+            const cardsContainer = document.getElementById('cardsContainer');
+
+            const cardElement = document.createElement('div');
+            cardElement.className = 'bg-white rounded-xl shadow-sm border border-gray-200 p-6 card-hover flex flex-col h-auto max-h-[400px]';
+            cardElement.id = `card-${config.id}`;
+
+            cardElement.innerHTML = `
+        <div class="flex justify-between items-start mb-4">
+            <div class="flex-1">
+                <h3 class="text-lg font-bold text-gray-900">${config.name}</h3>
+            </div>
+            <button onclick="removeWebsiteCard(${config.id})" class="text-gray-500 hover:text-gray-700">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="mb-4">
+            <p class="text-sm text-gray-600">${config.url}</p>
+        </div>
+        <div class="iframe-container h-48">
+            <iframe src="${config.url}" 
+                    width="1440" 
+                    height="900" 
+                    scrolling="no"
+                    sandbox="allow-same-origin allow-scripts"
+                    loading="lazy"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            </iframe>
+            <div class="hidden flex items-center justify-center h-full text-gray-500">
+                <div class="text-center">
+                    <svg class="w-12 h-12 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                    </svg>
+                    <p class="text-sm">Preview unavailable</p>
+                </div>
+            </div>
+            ${config.status === 'running' ? `
+                <div class="testing-overlay" id="preview-${config.id}">
+                    <div class="text-center mb-3">
+                        <div class="relative mb-3">
+                            <div class="animate-spin rounded-full h-12 w-12 border-2 border-white border-opacity-30 border-t-white mx-auto"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold mb-1">Testing Live</h3>
+                        <p class="text-white text-opacity-90 text-sm mb-3" id="status-message-${config.id}">Initializing...</p>
+                    </div>
+                    <div class="w-3/4">
+                        <div class="flex justify-between text-xs text-white text-opacity-90 mb-1">
+                            <span>Progress</span>
+                            <span id="progress-text-${config.id}">0%</span>
+                        </div>
+                        <div class="w-full bg-white bg-opacity-20 rounded-full h-2">
+                            <div class="bg-white h-2 rounded-full progress-bar" id="progress-bar-${config.id}" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            ` : ''}
+        </div>
+        <div class="mb-4 mt-4">
+            <div class="flex items-center justify-between">
+                <span class="text-gray-600 font-medium text-sm">Status:</span>
+                <div class="flex items-center">
+                    <span class="status-indicator status-${config.status}"></span>
+                    <span class="text-gray-700 capitalize font-medium text-sm">${config.status}</span>
+                </div>
+            </div>
+            ${config.lastTested ? `
+                <div class="text-xs text-gray-500 mt-1">
+                    Last tested: ${new Date(config.lastTested).toLocaleString()}
+                </div>
+            ` : ''}
+        </div>
+        <div class="flex gap-2 mb-4">
+            <button onclick="runSingleTest(${config.id})" 
+                    class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors text-sm ${config.status === 'running' ? 'opacity-50 cursor-not-allowed' : ''}"
+                    ${config.status === 'running' ? 'disabled' : ''}>
+                ${config.status === 'running' ? 'Processing' : 'Run Test'}
+            </button>
+        </div>
+        ${config.status === 'success' && (!config.issues || config.issues.length === 0) ? `
+            <div class="border-t border-gray-200 pt-4 mt-auto">
+                <div class="flex items-center text-green-600">
+                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span class="font-medium text-sm">No issues found</span>
+                </div>
+            </div>
+        ` : config.issues && config.issues.length > 0 ? `
+            <div class="border-t border-gray-200 pt-4 mt-auto">
+                <div class="flex items-center text-red-600">
+                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span class="font-medium text-sm">${config.issues.length} issue${config.issues.length > 1 ? 's' : ''} found</span>
+                </div>
+            </div>
+        ` : ''}
+    `;
+
+            cardsContainer.appendChild(cardElement);
+        }
+        function updateProgress(id, progress, message) {
+            const progressBar = document.getElementById(`progress-bar-${id}`);
+            const progressText = document.getElementById(`progress-text-${id}`);
+            const statusMessage = document.getElementById(`status-message-${id}`);
+
+            if (progressBar) progressBar.style.width = `${progress}%`;
+            if (progressText) progressText.textContent = `${progress}%`;
+            if (statusMessage) statusMessage.textContent = message;
+        }
+
+        function updateConfig(id, field, value) {
+            console.log(`Cannot update ${field} for ID ${id}: Website list is static`);
+        }
+
+        function removeWebsiteCard(id) {
+            alert('Cannot remove website: The website list is static.');
+        }
+
+        async function processTestQueue() {
+            if (testQueue.length === 0) {
+                updateGlobalStatus();
+                return;
+            }
+
+            const testsToStart = Math.min(maxConcurrentTests - activeTestCount, testQueue.length);
+
+            for (let i = 0; i < testsToStart; i++) {
+                if (testQueue.length > 0) {
+                    const testId = testQueue.shift();
+                    executeTestAsync(testId);
+                }
+            }
+
+            updateGlobalStatus();
+        }
+
+        async function executeTestAsync(id) {
+            activeTestCount++;
+            isTestRunning = activeTestCount > 0;
+
+            try {
+                await executeTest(id);
+            } catch (error) {
+                console.error('Test execution failed:', error);
+                const config = websiteConfigs.find(c => c.id === id);
+                if (config) {
+                    config.status = 'error';
+                    config.report = `Error: ${error.message}`;
+                    config.issues = [{ type: 'System Error', description: error.message, url: config.url }];
+                }
+            } finally {
+                activeTestCount--;
+                isTestRunning = activeTestCount > 0;
+                renderAllCards();
+                updateTestResultsSection();
+                updateGlobalStatus();
+                if (testQueue.length > 0) {
+                    setTimeout(processTestQueue, 1000);
+                }
+            }
+        }
+
+        async function runSingleTest(id) {
+            const config = websiteConfigs.find(c => c.id === id);
+            if (!config || !config.url || !config.name) {
+                alert('Invalid configuration for this website.');
+                return;
+            }
+
+            if (testQueue.includes(id) || config.status === 'running') {
+                alert('This test is already queued or running.');
+                return;
+            }
+
+            testQueue.push(id);
+            updateCardStatus(id, 'running');
+            renderAllCards();
+            updateGlobalStatus();
+
+            const position = testQueue.indexOf(id) + 1;
+            if (position > 1) {
+                alert(`Test for ${config.name} added to queue. Position: ${position}`);
+            }
+
+            processTestQueue();
+        }
+
+        async function executeTest(id) {
+            const config = websiteConfigs.find(c => c.id === id);
+            if (!config || !config.url) return;
+
+            updateCardStatus(id, 'running');
+            renderAllCards();
+            updateGlobalStatus();
+
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 90) progress = 90;
+
+                let message = 'Initializing crawler...';
+                if (progress > 20) message = 'Loading page and analyzing content...';
+                if (progress > 40) message = 'Collecting page elements...';
+                if (progress > 60) message = 'Testing links, buttons, and images...';
+                if (progress > 80) message = 'Generating final report...';
+
+                updateProgress(id, Math.floor(progress), message);
+            }, 500);
+
+            try {
+                const response = await fetch('/run-crawler-stream', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        base_url: config.url,
+                        card_id: id
+                    })
+                });
+
+                const data = await response.json();
+                clearInterval(progressInterval);
+
+                if (response.ok) {
+                    config.status = 'success';
+                    config.report = data.report;
+                    config.lastTested = new Date().toISOString();
+                    config.issues = data.issues || [];
+                    updateProgress(id, 100, 'Testing completed successfully!');
+                    updateCardStatus(id, config.issues.length > 0 ? 'error' : 'success');
+                } else {
+                    config.status = 'error';
+                    config.report = `Error: ${data.error}`;
+                    config.issues = [{ type: 'System Error', description: data.error, url: config.url }];
+                    updateProgress(id, 0, 'Testing failed');
+                    updateCardStatus(id, 'error');
+                }
+            } catch (error) {
+                clearInterval(progressInterval);
+                config.status = 'error';
+                config.report = `Error: ${error.message}`;
+                config.issues = [{ type: 'Connection Error', description: error.message, url: config.url }];
+                updateProgress(id, 0, 'Testing failed');
+                updateCardStatus(id, 'error');
+            }
+        }
+
+        function parseIssuesFromReport(report) {
+            const issues = [];
+            if (!report) return issues;
+
+            const brokenLinksSection = report.match(/❌ Broken Links\n-{80}\n([\s\S]*?)(?=-{80}\n|⚠️|🐛|$)/);
+            if (brokenLinksSection) {
+                const linkBlocks = brokenLinksSection[1].split(/Link \d+:\n/).filter(block => block.trim());
+                linkBlocks.forEach(block => {
+                    const urlMatch = block.match(/URL\s*:\s*(.+)/);
+                    const statusMatch = block.match(/Status\s*:\s*(.+)/);
+                    if (urlMatch) {
+                        issues.push({
+                            type: 'Broken Link',
+                            description: `Status: ${statusMatch ? statusMatch[1].trim() : 'Unknown'} - Link is not accessible`,
+                            url: urlMatch[1].trim()
+                        });
+                    }
+                });
+            }
+
+            const brokenButtonsSection = report.match(/❌ Broken Buttons\n-{80}\n([\s\S]*?)(?=-{80}\n|⚠️|🐛|$)/);
+            if (brokenButtonsSection) {
+                const buttonBlocks = brokenButtonsSection[1].split(/Button \d+:\n/).filter(block => block.trim());
+                buttonBlocks.forEach(block => {
+                    const textMatch = block.match(/Text\s*:\s*(.+)/);
+                    const errorMatch = block.match(/Error\s*:\s*(.+)/);
+                    if (textMatch || errorMatch) {
+                        issues.push({
+                            type: 'Broken Button',
+                            description: `${errorMatch ? errorMatch[1].trim() : 'Button not functional'} - "${textMatch ? textMatch[1].trim() : 'Unknown button'}"`,
+                            url: null
+                        });
+                    }
+                });
+            }
+
+            const brokenImagesSection = report.match(/❌ Broken Images\n-{80}\n([\s\S]*?)(?=-{80}\n|⚠️|🐛|$)/);
+            if (brokenImagesSection) {
+                const imageBlocks = brokenImagesSection[1].split(/Image \d+:\n/).filter(block => block.trim());
+                imageBlocks.forEach(block => {
+                    const srcMatch = block.match(/SRC\s*:\s*(.+)/);
+                    const statusMatch = block.match(/Status\s*:\s*(.+)/);
+                    if (srcMatch) {
+                        issues.push({
+                            type: 'Broken Image',
+                            description: `Status: ${statusMatch ? statusMatch[1].trim() : 'Unknown'} - Image failed to load`,
+                            url: srcMatch[1].trim()
+                        });
+                    }
+                });
+            }
+
+            const jsErrorsSection = report.match(/🐛 JavaScript Errors Detected\n-{80}\n([\s\S]*?)(?=-{80}\n|❌|⚠️|$)/);
+            if (jsErrorsSection) {
+                const errorBlocks = jsErrorsSection[1].split(/Error \d+:\n/).filter(block => block.trim());
+                errorBlocks.forEach(block => {
+                    const messageMatch = block.match(/Error Message\s*:\s*(.+)/);
+                    if (messageMatch) {
+                        const message = messageMatch[1].trim();
+                        issues.push({
+                            type: 'JavaScript Error',
+                            description: message.length > 100 ? message.substring(0, 100) + '...' : message,
+                            url: null
+                        });
+                    }
+                });
+            }
+
+            return issues;
+        }
+
+        async function runAllTests() {
+            const validConfigs = websiteConfigs.filter(c => c.url && c.name && c.name.trim() !== '');
+            if (validConfigs.length === 0) {
+                alert('No valid websites configured.');
+                return;
+            }
+
+            validConfigs.forEach(config => {
+                if (!testQueue.includes(config.id) && config.status !== 'running') {
+                    testQueue.push(config.id);
+                    updateCardStatus(config.id, 'pending');
+                }
+            });
+
+            renderAllCards();
+            updateGlobalStatus();
+
+            const queueLength = testQueue.length;
+            if (queueLength > 0) {
+                alert(`${queueLength} test${queueLength > 1 ? 's' : ''} added to queue. Processing will begin automatically.`);
+            }
+
+            processTestQueue();
+        }
+
+        function loadConfiguration() {
+            initializeWebsiteConfigs();
+            updateSummaryStats();
+            updateTestResultsSection();
+            updateGlobalStatus();
+        }
+
+        function updateCardStatus(id, status) {
+            const config = websiteConfigs.find(c => c.id === id);
+            if (config) {
+                config.status = status;
+                const cardElement = document.getElementById(`card-${id}`);
+                if (cardElement) {
+                    const statusIndicator = cardElement.querySelector('.status-indicator');
+                    const statusText = cardElement.querySelector('.status-indicator + span');
+                    if (statusIndicator && statusText) {
+                        statusIndicator.className = `status-indicator status-${status}`;
+                        statusText.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+                    }
+                }
+                updateSummaryStats();
+                updateGlobalStatus();
+                renderAllCards(); // Ensure button and overlay update
+            }
+        }
+
+        function renderAllCards() {
+            const cardsContainer = document.getElementById('cardsContainer');
+            cardsContainer.innerHTML = '';
+            websiteConfigs.forEach(config => renderWebsiteCard(config));
+            updateSummaryStats();
+            updateTestResultsSection();
+            updateGlobalStatus();
+        }
+    </script>
+</body>
+
+</html>

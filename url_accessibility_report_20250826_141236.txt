@@ -1,0 +1,1334 @@
+URL ACCESSIBILITY TEST REPORT
+==================================================
+Generated on: 2025-08-26 14:12:36
+Total URLs tested: 221
+Accessible URLs: 221
+Inaccessible URLs: 0
+==================================================
+
+URL 1:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia\Dappled Light&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia%5CDappled%20Light&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 2:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia\Chapters&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia%5CChapters&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 3:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia\Constant&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia%5CConstant&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 4:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia\Essence&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia%5CEssence&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 5:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia\Dream State&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia%5CDream%20State&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 6:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia\Halcyon&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia%5CHalcyon&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 7:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Chapters&initvar=Chapters Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Chapters&initvar=Chapters%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 8:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Chapters&initvar=Chapters Taupe&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Chapters&initvar=Chapters%20Taupe&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 9:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Constant&initvar=Constant Charcoal&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Constant&initvar=Constant%20Charcoal&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 10:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Chapters&initvar=Chapters Charcoal&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Chapters&initvar=Chapters%20Charcoal&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 11:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Dappled Light&initvar=Dappled Light Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Dappled%20Light&initvar=Dappled%20Light%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 12:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Dappled Light&initvar=Dappled Light Grey&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Dappled%20Light&initvar=Dappled%20Light%20Grey&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 13:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Dappled Light&initvar=Dappled Light Linen&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Dappled%20Light&initvar=Dappled%20Light%20Linen&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 14:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Constant&initvar=Constant Grey&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Constant&initvar=Constant%20Grey&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 15:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Constant&initvar=Constant Cream&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Constant&initvar=Constant%20Cream&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 16:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Dream State&initvar=Dream State Charcoal&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Dream%20State&initvar=Dream%20State%20Charcoal&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 17:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Dream State&initvar=Dream State Mushroom&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Dream%20State&initvar=Dream%20State%20Mushroom&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 18:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Dream State&initvar=Dream State Grey&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Dream%20State&initvar=Dream%20State%20Grey&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 19:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Essence&initvar=Essence Charcoal&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Essence&initvar=Essence%20Charcoal&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 20:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Essence&initvar=Essence Denim&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Essence&initvar=Essence%20Denim&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 21:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/.Arboretu&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%2520Finalized/.Arboretu&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 22:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Halcyon&initvar=Halcyon Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Halcyon&initvar=Halcyon%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 23:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/BEL-03&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/BEL-03&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 24:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Halcyon&initvar=Halcyon Charcoal&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Halcyon&initvar=Halcyon%20Charcoal&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 25:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Essence&initvar=Essence Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Arcadia/Essence&initvar=Essence%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 26:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/BHL-09&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/BHL-09&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 27:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/FLK-01 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/FLK-01%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 28:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/Dayton Stripe&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/Dayton%20Stripe&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 29:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/DAY-03&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/DAY-03&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 30:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/DAY-03 REV&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/DAY-03%20REV&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 31:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/FOR-27&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/FOR-27&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 32:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/HRT-38 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/HRT-38%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 33:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/HIL-03 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/HIL-03%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 34:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/FOR-09&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/FOR-09&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 35:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/GMN-09&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/GMN-09&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 36:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/MAH-01 cv REV&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/MAH-01%20cv%20REV&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 37:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/IST-60 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/IST-60%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 38:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/MAH-01 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/MAH-01%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 39:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/MAD-09 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/MAD-09%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 40:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/LAN-03 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/LAN-03%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 41:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/MIF-17&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/MIF-17&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 42:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/MON-14 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/MON-14%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 43:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/MOS-03 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/MOS-03%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 44:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/MAP-29 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/MAP-29%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 45:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/MID-27&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/MID-27&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 46:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/NAK-01 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/NAK-01%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 47:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/PST-42 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/PST-42%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 48:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/NAK-01 REV&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/NAK-01%20REV&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 49:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/MST-27 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/MST-27%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 50:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/SEL-01 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/SEL-01%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 51:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/UNI-02 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/UNI-02%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 52:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/SEM-03 REV&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/SEM-03%20REV&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 53:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/SEM-03 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/SEM-03%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 54:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/SST-27 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/SST-27%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 55:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/TER-05 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/TER-05%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 56:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/.Arboretu&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/.Arboretu&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 57:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/VIL-03 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/VIL-03%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 58:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/VIL-03 REV&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/VIL-03%20REV&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 59:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/WIN-03 REV&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/WIN-03%20REV&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 60:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/WIN-03 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/WIN-03%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 61:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/.Dayton Stripe&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/.Dayton%20Stripe&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 62:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/.Arboretu&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/.Arboretu&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 63:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/.Dayton Stripe&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/.Dayton%20Stripe&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 64:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/.Arboretu&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/.Arboretu&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 65:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni Finalized/.Arboretu&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Internal/Omni%20Finalized/.Arboretu&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 66:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Lore/Alchemy/Alchemy Charcoal&initvar=Alchemy Charcoal&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Lore/Alchemy/Alchemy%20Charcoal&initvar=Alchemy%20Charcoal&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 67:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Lore/Alchemy/Alchemy Silver&initvar=Alchemy Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Lore/Alchemy/Alchemy%20Silver&initvar=Alchemy%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 68:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Lore/Atlantis/Atlantis Cream&initvar=Atlantis Cream&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Lore/Atlantis/Atlantis%20Cream&initvar=Atlantis%20Cream&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 69:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Lore/Alchemy/Alchemy Graphite&initvar=Alchemy Graphite&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Lore/Alchemy/Alchemy%20Graphite&initvar=Alchemy%20Graphite&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 70:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Lore/Atlantis/Atlantis Grey&initvar=Atlantis Grey&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Lore/Atlantis/Atlantis%20Grey&initvar=Atlantis%20Grey&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 71:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Lore/Camelot/Camelot Ivory&initvar=Camelot Ivory&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Lore/Camelot/Camelot%20Ivory&initvar=Camelot%20Ivory&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 72:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Lore/Camelot/Camelot Taupe&initvar=Camelot Taupe&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Lore/Camelot/Camelot%20Taupe&initvar=Camelot%20Taupe&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 73:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Lore/FAE/FAE Glacier&initvar=FAE Glacier&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Lore/FAE/FAE%20Glacier&initvar=FAE%20Glacier&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 74:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Lore/Atlantis/Atlantis Silver&initvar=Atlantis Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Lore/Atlantis/Atlantis%20Silver&initvar=Atlantis%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 75:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Lore/Camelot/Camelot Grey&initvar=Camelot Grey&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Lore/Camelot/Camelot%20Grey&initvar=Camelot%20Grey&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 76:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Lore/Legend/Legend Silver&initvar=Legend Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Lore/Legend/Legend%20Silver&initvar=Legend%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 77:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Lore/FAE/FAE Ivory&initvar=FAE Ivory&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Lore/FAE/FAE%20Ivory&initvar=FAE%20Ivory&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 78:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Lore/FAE/FAE Silver&initvar=FAE Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Lore/FAE/FAE%20Silver&initvar=FAE%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 79:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Lore/Legend/Legend Ivory&initvar=Legend Ivory&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Lore/Legend/Legend%20Ivory&initvar=Legend%20Ivory&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 80:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Lore/Legend/Legend Charcoal&initvar=Legend Charcoal&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Lore/Legend/Legend%20Charcoal&initvar=Legend%20Charcoal&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 81:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Arboretum/Arboretum ARB13-17 Blue&initvar=Arboretum ARB13-17 Blue&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Arboretum/Arboretum%20ARB13-17%20Blue&initvar=Arboretum%20ARB13-17%20Blue&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 82:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Lore/Sherwood Forest/Sherwood Forest Charcoal&initvar=Sherwood Forest Charcoal&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Lore/Sherwood%20Forest/Sherwood%20Forest%20Charcoal&initvar=Sherwood%20Forest%20Charcoal&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 83:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Lore/Sherwood Forest/Sherwood Forest&initvar=Sherwood Forest&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Lore/Sherwood%20Forest/Sherwood%20Forest&initvar=Sherwood%20Forest&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 84:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Lore/Sherwood Forest/Sherwood Forest Grey&initvar=Sherwood Forest Grey&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Lore/Sherwood%20Forest/Sherwood%20Forest%20Grey&initvar=Sherwood%20Forest%20Grey&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 85:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Arboretum/Arboretum ARB13-01 Ivory&initvar=Arboretum ARB13-01 Ivory&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Arboretum/Arboretum%20ARB13-01%20Ivory&initvar=Arboretum%20ARB13-01%20Ivory&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 86:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Arboretum/Arboretum ARB13-68 Graphite&initvar=Arboretum ARB13-68 Graphite&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Arboretum/Arboretum%20ARB13-68%20Graphite&initvar=Arboretum%20ARB13-68%20Graphite&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 87:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Bascom-Hill/Bascom-Hill BHL13-27 Taupe&initvar=Bascom-Hill BHL13-27 Taupe&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Bascom-Hill/Bascom-Hill%20BHL13-27%20Taupe&initvar=Bascom-Hill%20BHL13-27%20Taupe&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 88:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Bascom-Hill/.Bascom-Hill BHL-09&initvar=.Bascom-Hill BHL-09&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Bascom-Hill/.Bascom-Hill%20BHL-09&initvar=.Bascom-Hill%20BHL-09&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 89:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Arboretum/Arboretum ARB13-52 Sable&initvar=Arboretum ARB13-52 Sable&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Arboretum/Arboretum%20ARB13-52%20Sable&initvar=Arboretum%20ARB13-52%20Sable&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 90:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Arboretum/Arboretum ARB13-77 Silver&initvar=Arboretum ARB13-77 Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Arboretum/Arboretum%20ARB13-77%20Silver&initvar=Arboretum%20ARB13-77%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 91:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Beltline/Beltline BEL-03&initvar=Beltline BEL-03&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Beltline/Beltline%20BEL-03&initvar=Beltline%20BEL-03&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 92:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Beltline/Beltline BEL-75 Grey&initvar=Beltline BEL-75 Grey&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Beltline/Beltline%20BEL-75%20Grey&initvar=Beltline%20BEL-75%20Grey&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 93:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Bascom-Hill/Bascom-Hill BHL13-60 Mocha&initvar=Bascom-Hill BHL13-60 Mocha&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Bascom-Hill/Bascom-Hill%20BHL13-60%20Mocha&initvar=Bascom-Hill%20BHL13-60%20Mocha&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 94:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Beltline/ Beltline BEL-06 Brick&initvar= Beltline BEL-06 Brick&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Beltline/%20Beltline%20BEL-06%20Brick&initvar=%20Beltline%20BEL-06%20Brick&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 95:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Beltline/Beltline BEL-17 Blue&initvar=Beltline BEL-17 Blue&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Beltline/Beltline%20BEL-17%20Blue&initvar=Beltline%20BEL-17%20Blue&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 96:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Blackhawk/Blackhawk BHK-38 Charcoal&initvar=Blackhawk BHK-38 Charcoal&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Blackhawk/Blackhawk%20BHK-38%20Charcoal&initvar=Blackhawk%20BHK-38%20Charcoal&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 97:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Blackhawk/Blackhawk BHK-60 Mocha&initvar=Blackhawk BHK-60 Mocha&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Blackhawk/Blackhawk%20BHK-60%20Mocha&initvar=Blackhawk%20BHK-60%20Mocha&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 98:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Dane/Dane DAN13-75 Grey&initvar=Dane DAN13-75 Grey&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Dane/Dane%20DAN13-75%20Grey&initvar=Dane%20DAN13-75%20Grey&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 99:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Blackhawk/Blackhawk BHK-27 Taupe&initvar=Blackhawk BHK-27 Taupe&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Blackhawk/Blackhawk%20BHK-27%20Taupe&initvar=Blackhawk%20BHK-27%20Taupe&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 100:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Blackhawk/Blackhawk BHK-105 Khaki&initvar=Blackhawk BHK-105 Khaki&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Blackhawk/Blackhawk%20BHK-105%20Khaki&initvar=Blackhawk%20BHK-105%20Khaki&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 101:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Dane/Dane DAN13-76 White&initvar=Dane DAN13-76 White&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Dane/Dane%20DAN13-76%20White&initvar=Dane%20DAN13-76%20White&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 102:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Dayton/Dayton DAY13-42 Linen&initvar=Dayton DAY13-42 Linen&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Dayton/Dayton%20DAY13-42%20Linen&initvar=Dayton%20DAY13-42%20Linen&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 103:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Blackhawk/Blackhawk BHK-29 Sand&initvar=Blackhawk BHK-29 Sand&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Blackhawk/Blackhawk%20BHK-29%20Sand&initvar=Blackhawk%20BHK-29%20Sand&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 104:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Dayton Stripe/Dayton Stripe DAS-03&initvar=Dayton Stripe DAS-03&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Dayton%20Stripe/Dayton%20Stripe%20DAS-03&initvar=Dayton%20Stripe%20DAS-03&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 105:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Dayton/Dayton DAY13-49 Brown&initvar=Dayton DAY13-49 Brown&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Dayton/Dayton%20DAY13-49%20Brown&initvar=Dayton%20DAY13-49%20Brown&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 106:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Dayton/Dayton DAY13-77 Silver&initvar=Dayton DAY13-77 Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Dayton/Dayton%20DAY13-77%20Silver&initvar=Dayton%20DAY13-77%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 107:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Dane/Dane DAN13-49 Brown&initvar=Dane DAN13-49 Brown&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Dane/Dane%20DAN13-49%20Brown&initvar=Dane%20DAN13-49%20Brown&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 108:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Dayton Stripe/Dayton Stripe DAS13-42 Linen&initvar=Dayton Stripe DAS13-42 Linen&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Dayton%20Stripe/Dayton%20Stripe%20DAS13-42%20Linen&initvar=Dayton%20Stripe%20DAS13-42%20Linen&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 109:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Dayton Stripe/Dayton Stripe DAS13-49 Brown&initvar=Dayton Stripe DAS13-49 Brown&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Dayton%20Stripe/Dayton%20Stripe%20DAS13-49%20Brown&initvar=Dayton%20Stripe%20DAS13-49%20Brown&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 110:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Forword/Forword FOR-09&initvar=Forword FOR-09&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Forword/Forword%20FOR-09&initvar=Forword%20FOR-09&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 111:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Forword/Forword FOR13-60 Mocha&initvar=Forword FOR13-60 Mocha&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Forword/Forword%20FOR13-60%20Mocha&initvar=Forword%20FOR13-60%20Mocha&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 112:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Forword/Forword FOR13-42 Linen&initvar=Forword FOR13-42 Linen&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Forword/Forword%20FOR13-42%20Linen&initvar=Forword%20FOR13-42%20Linen&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 113:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Dayton Stripe/Dayton Stripe DAS-38&initvar=Dayton Stripe DAS-38&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Dayton%20Stripe/Dayton%20Stripe%20DAS-38&initvar=Dayton%20Stripe%20DAS-38&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 114:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Four-Lakes/Four-Lakes FLK-01 cv&initvar=Four-Lakes FLK-01 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Four-Lakes/Four-Lakes%20FLK-01%20cv&initvar=Four-Lakes%20FLK-01%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 115:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Four-Lakes/Four-Lakes FLK-38 Charcoal&initvar=Four-Lakes FLK-38 Charcoal&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Four-Lakes/Four-Lakes%20FLK-38%20Charcoal&initvar=Four-Lakes%20FLK-38%20Charcoal&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 116:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Four-Lakes/Four-Lakes FLK-49 Brown&initvar=Four-Lakes FLK-49 Brown&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Four-Lakes/Four-Lakes%20FLK-49%20Brown&initvar=Four-Lakes%20FLK-49%20Brown&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 117:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Four-Lakes/Four-Lakes FLK-03 Beige&initvar=Four-Lakes FLK-03 Beige&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Four-Lakes/Four-Lakes%20FLK-03%20Beige&initvar=Four-Lakes%20FLK-03%20Beige&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 118:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Four-Lakes/Four-Lakes FLK-77 Silver&initvar=Four-Lakes FLK-77 Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Four-Lakes/Four-Lakes%20FLK-77%20Silver&initvar=Four-Lakes%20FLK-77%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 119:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Fresco/Fresco-Silver&initvar=Fresco-Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Fresco/Fresco-Silver&initvar=Fresco-Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 120:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Fresco/Fresco-Taupe&initvar=Fresco-Taupe&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Fresco/Fresco-Taupe&initvar=Fresco-Taupe&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 121:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Goodman/Goodman GMN-09&initvar=Goodman GMN-09&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Goodman/Goodman%20GMN-09&initvar=Goodman%20GMN-09&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 122:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Four-Lakes/Four-Lakes FLK-27 Taupe&initvar=Four-Lakes FLK-27 Taupe&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Four-Lakes/Four-Lakes%20FLK-27%20Taupe&initvar=Four-Lakes%20FLK-27%20Taupe&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 123:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Fresco/Fresco-Charcoal&initvar=Fresco-Charcoal&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Fresco/Fresco-Charcoal&initvar=Fresco-Charcoal&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 124:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Goodman/Goodman GMN-60 Mocha&initvar=Goodman GMN-60 Mocha&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Goodman/Goodman%20GMN-60%20Mocha&initvar=Goodman%20GMN-60%20Mocha&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 125:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Goodman/Goodman GMN-80 Ash&initvar=Goodman GMN-80 Ash&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Goodman/Goodman%20GMN-80%20Ash&initvar=Goodman%20GMN-80%20Ash&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 126:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Heartland/Heartland HRT-38 cv&initvar=Heartland HRT-38 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Heartland/Heartland%20HRT-38%20cv&initvar=Heartland%20HRT-38%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 127:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Heartland/Heartland HRT-60 Mocha&initvar=Heartland HRT-60 Mocha&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Heartland/Heartland%20HRT-60%20Mocha&initvar=Heartland%20HRT-60%20Mocha&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 128:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Heartland/Heartland HRT-75 Grey&initvar=Heartland HRT-75 Grey&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Heartland/Heartland%20HRT-75%20Grey&initvar=Heartland%20HRT-75%20Grey&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 129:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Goodman/Goodman GMN-68 Graphite&initvar=Goodman GMN-68 Graphite&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Goodman/Goodman%20GMN-68%20Graphite&initvar=Goodman%20GMN-68%20Graphite&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 130:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Heartland/Heartland HRT-76 White&initvar=Heartland HRT-76 White&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Heartland/Heartland%20HRT-76%20White&initvar=Heartland%20HRT-76%20White&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 131:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Heartland/Heartland HRT-77 Silver&initvar=Heartland HRT-77 Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Heartland/Heartland%20HRT-77%20Silver&initvar=Heartland%20HRT-77%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 132:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Hilldale/Hilldale HIL-14 Fawn&initvar=Hilldale HIL-14 Fawn&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Hilldale/Hilldale%20HIL-14%20Fawn&initvar=Hilldale%20HIL-14%20Fawn&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 133:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Hilldale/Hilldale HIL-03 cv&initvar=Hilldale HIL-03 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Hilldale/Hilldale%20HIL-03%20cv&initvar=Hilldale%20HIL-03%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 134:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Hilldale/Hilldale HIL-22 Navy&initvar=Hilldale HIL-22 Navy&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Hilldale/Hilldale%20HIL-22%20Navy&initvar=Hilldale%20HIL-22%20Navy&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 135:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Hilldale/Hilldale HIL-50 Green&initvar=Hilldale HIL-50 Green&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Hilldale/Hilldale%20HIL-50%20Green&initvar=Hilldale%20HIL-50%20Green&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 136:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Hilldale/Hilldale HIL-75 Grey&initvar=Hilldale HIL-75 Grey&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Hilldale/Hilldale%20HIL-75%20Grey&initvar=Hilldale%20HIL-75%20Grey&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 137:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Hilldale/Hilldale HIL-77 Silver&initvar=Hilldale HIL-77 Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Hilldale/Hilldale%20HIL-77%20Silver&initvar=Hilldale%20HIL-77%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 138:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Isthmus/Isthmus IST-60 cv&initvar=Isthmus IST-60 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Isthmus/Isthmus%20IST-60%20cv&initvar=Isthmus%20IST-60%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 139:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Isthmus/Isthmus IST13-77 Silver&initvar=Isthmus IST13-77 Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Isthmus/Isthmus%20IST13-77%20Silver&initvar=Isthmus%20IST13-77%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 140:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Langdon/Langdon LAN-03 cv&initvar=Langdon LAN-03 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Langdon/Langdon%20LAN-03%20cv&initvar=Langdon%20LAN-03%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 141:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Langdon/Langdon LAN13-27 Taupe&initvar=Langdon LAN13-27 Taupe&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Langdon/Langdon%20LAN13-27%20Taupe&initvar=Langdon%20LAN13-27%20Taupe&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 142:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Madison/Madison MAD13-60 Mocha&initvar=Madison MAD13-60 Mocha&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Madison/Madison%20MAD13-60%20Mocha&initvar=Madison%20MAD13-60%20Mocha&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 143:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Madison/Madison MAD-09 cv&initvar=Madison MAD-09 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Madison/Madison%20MAD-09%20cv&initvar=Madison%20MAD-09%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 144:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Madison/Madison MAD13-77 Silver&initvar=Madison MAD13-77 Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Madison/Madison%20MAD13-77%20Silver&initvar=Madison%20MAD13-77%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 145:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Main-Street/Main-Street MST-27 cv&initvar=Main-Street MST-27 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Main-Street/Main-Street%20MST-27%20cv&initvar=Main-Street%20MST-27%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 146:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Main-Street/Main-Street MST13-75 Grey&initvar=Main-Street MST13-75 Grey&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Main-Street/Main-Street%20MST13-75%20Grey&initvar=Main-Street%20MST13-75%20Grey&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 147:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Mansion-Hill/Mansion-Hill MAH13-03 Beige&initvar=Mansion-Hill MAH13-03 Beige&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Mansion-Hill/Mansion-Hill%20MAH13-03%20Beige&initvar=Mansion-Hill%20MAH13-03%20Beige&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 148:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Mansion-Hill/Mansion-Hill MAH-01 cv REV&initvar=Mansion-Hill MAH-01 cv REV&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Mansion-Hill/Mansion-Hill%20MAH-01%20cv%20REV&initvar=Mansion-Hill%20MAH-01%20cv%20REV&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 149:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Mansion-Hill/Mansion-Hill MAH13-27 Taupe&initvar=Mansion-Hill MAH13-27 Taupe&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Mansion-Hill/Mansion-Hill%20MAH13-27%20Taupe&initvar=Mansion-Hill%20MAH13-27%20Taupe&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 150:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Mansion-Hill/Mansion-Hill MAH13-42 Linen&initvar=Mansion-Hill MAH13-42 Linen&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Mansion-Hill/Mansion-Hill%20MAH13-42%20Linen&initvar=Mansion-Hill%20MAH13-42%20Linen&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 151:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Mansion-Hill/Mansion-Hill MAH13-77 Silver&initvar=Mansion-Hill MAH13-77 Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Mansion-Hill/Mansion-Hill%20MAH13-77%20Silver&initvar=Mansion-Hill%20MAH13-77%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 152:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Maple-Bluff/Maple-Bluff MAP-49 Brown&initvar=Maple-Bluff MAP-49 Brown&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Maple-Bluff/Maple-Bluff%20MAP-49%20Brown&initvar=Maple-Bluff%20MAP-49%20Brown&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 153:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Maple-Bluff/Maple-Bluff MAP-29 cv&initvar=Maple-Bluff MAP-29 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Maple-Bluff/Maple-Bluff%20MAP-29%20cv&initvar=Maple-Bluff%20MAP-29%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 154:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Maple-Bluff/Maple-Bluff MAP-84 Oatmeal&initvar=Maple-Bluff MAP-84 Oatmeal&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Maple-Bluff/Maple-Bluff%20MAP-84%20Oatmeal&initvar=Maple-Bluff%20MAP-84%20Oatmeal&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 155:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Middleton/Middleton MID-27&initvar=Middleton MID-27&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Middleton/Middleton%20MID-27&initvar=Middleton%20MID-27&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 156:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Middleton/Middleton MID-38 Charcoal&initvar=Middleton MID-38 Charcoal&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Middleton/Middleton%20MID-38%20Charcoal&initvar=Middleton%20MID-38%20Charcoal&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 157:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Middleton/Middleton MID-75 Gray&initvar=Middleton MID-75 Gray&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Middleton/Middleton%20MID-75%20Gray&initvar=Middleton%20MID-75%20Gray&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 158:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Middleton/Middleton MID-77 Silver&initvar=Middleton MID-77 Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Middleton/Middleton%20MID-77%20Silver&initvar=Middleton%20MID-77%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 159:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Mifflin/Mifflin MIF-17&initvar=Mifflin MIF-17&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Mifflin/Mifflin%20MIF-17&initvar=Mifflin%20MIF-17&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 160:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Mifflin/Mifflin MIF13-27 Taupe&initvar=Mifflin MIF13-27 Taupe&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Mifflin/Mifflin%20MIF13-27%20Taupe&initvar=Mifflin%20MIF13-27%20Taupe&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 161:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Monona/Monona MON-14 cv&initvar=Monona MON-14 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Monona/Monona%20MON-14%20cv&initvar=Monona%20MON-14%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 162:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Monona/Monona MON13-42 Linen&initvar=Monona MON13-42 Linen&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Monona/Monona%20MON13-42%20Linen&initvar=Monona%20MON13-42%20Linen&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 163:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Monona/Monona MON13-103 Slate&initvar=Monona MON13-103 Slate&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Monona/Monona%20MON13-103%20Slate&initvar=Monona%20MON13-103%20Slate&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 164:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Monroe-Street/ Monroe-StreetMOS-78 Turquoise&initvar= Monroe-StreetMOS-78 Turquoise&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Monroe-Street/%20Monroe-StreetMOS-78%20Turquoise&initvar=%20Monroe-StreetMOS-78%20Turquoise&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 165:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Monroe-Street/Monroe-Street MOS-03 cv&initvar=Monroe-Street MOS-03 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Monroe-Street/Monroe-Street%20MOS-03%20cv&initvar=Monroe-Street%20MOS-03%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 166:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Monroe-Street/Monroe-Street MOS-10 Denim&initvar=Monroe-Street MOS-10 Denim&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Monroe-Street/Monroe-Street%20MOS-10%20Denim&initvar=Monroe-Street%20MOS-10%20Denim&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 167:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Monroe-Street/Monroe-Street MOS-75 Grey&initvar=Monroe-Street MOS-75 Grey&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Monroe-Street/Monroe-Street%20MOS-75%20Grey&initvar=Monroe-Street%20MOS-75%20Grey&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 168:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Monroe-Street/Monroe-Street MOS-49 Brown&initvar=Monroe-Street MOS-49 Brown&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Monroe-Street/Monroe-Street%20MOS-49%20Brown&initvar=Monroe-Street%20MOS-49%20Brown&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 169:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Monroe-Street/Monroe-Street MOS-77 Silver&initvar=Monroe-Street MOS-77 Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Monroe-Street/Monroe-Street%20MOS-77%20Silver&initvar=Monroe-Street%20MOS-77%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 170:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/Nakoma brown&initvar=Nakoma brown&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/Nakoma%20brown&initvar=Nakoma%20brown&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 171:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/nakoma charcoal (2)&initvar=nakoma charcoal (2)&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/nakoma%20charcoal%20%282%29&initvar=nakoma%20charcoal%20%282%29&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 172:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/nakoma charcoal 3&initvar=nakoma charcoal 3&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/nakoma%20charcoal%203&initvar=nakoma%20charcoal%203&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 173:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/Nakoma grey&initvar=Nakoma grey&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/Nakoma%20grey&initvar=Nakoma%20grey&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 174:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/Nakoma ivory&initvar=Nakoma ivory&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/Nakoma%20ivory&initvar=Nakoma%20ivory&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 175:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/Nakoma NAK-01 REV&initvar=Nakoma NAK-01 REV&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/Nakoma%20NAK-01%20REV&initvar=Nakoma%20NAK-01%20REV&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 176:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/Nakoma NAK13-49 Brown&initvar=Nakoma NAK13-49 Brown&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/Nakoma%20NAK13-49%20Brown&initvar=Nakoma%20NAK13-49%20Brown&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 177:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/Nakoma NAK13-75 Grey&initvar=Nakoma NAK13-75 Grey&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/Nakoma%20NAK13-75%20Grey&initvar=Nakoma%20NAK13-75%20Grey&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 178:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/Nakoma NAK13-75 Grey-rev&initvar=Nakoma NAK13-75 Grey-rev&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/Nakoma%20NAK13-75%20Grey-rev&initvar=Nakoma%20NAK13-75%20Grey-rev&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 179:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/Nakoma NAK13-77 Silver&initvar=Nakoma NAK13-77 Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/Nakoma%20NAK13-77%20Silver&initvar=Nakoma%20NAK13-77%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 180:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/Nakoma silver&initvar=Nakoma silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Nakoma/Nakoma%20silver&initvar=Nakoma%20silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 181:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Olbrich/Olbrich OLB-27 Taupe&initvar=Olbrich OLB-27 Taupe&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Olbrich/Olbrich%20OLB-27%20Taupe&initvar=Olbrich%20OLB-27%20Taupe&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 182:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Olbrich/Olbrich OLB-38 Charcoal&initvar=Olbrich OLB-38 Charcoal&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Olbrich/Olbrich%20OLB-38%20Charcoal&initvar=Olbrich%20OLB-38%20Charcoal&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 183:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Olbrich/Olbrich OLB-49 Brown&initvar=Olbrich OLB-49 Brown&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Olbrich/Olbrich%20OLB-49%20Brown&initvar=Olbrich%20OLB-49%20Brown&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 184:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Park-Street/Park-Street PST-42 cv&initvar=Park-Street PST-42 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Park-Street/Park-Street%20PST-42%20cv&initvar=Park-Street%20PST-42%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 185:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Park-Street/Park-Street PST13-59 Sage&initvar=Park-Street PST13-59 Sage&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Park-Street/Park-Street%20PST13-59%20Sage&initvar=Park-Street%20PST13-59%20Sage&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 186:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Olbrich/Olbrich OLB-75 Grey&initvar=Olbrich OLB-75 Grey&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Olbrich/Olbrich%20OLB-75%20Grey&initvar=Olbrich%20OLB-75%20Grey&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 187:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Regent/Regent REG13-03 Beige&initvar=Regent REG13-03 Beige&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Regent/Regent%20REG13-03%20Beige&initvar=Regent%20REG13-03%20Beige&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 188:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Regent/Regent REG13-75 Grey&initvar=Regent REG13-75 Grey&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Regent/Regent%20REG13-75%20Grey&initvar=Regent%20REG13-75%20Grey&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 189:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Regent/Regent REG13-76 White&initvar=Regent REG13-76 White&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Regent/Regent%20REG13-76%20White&initvar=Regent%20REG13-76%20White&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 190:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Regent/Regent REG13-82 Light Brown&initvar=Regent REG13-82 Light Brown&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Regent/Regent%20REG13-82%20Light%20Brown&initvar=Regent%20REG13-82%20Light%20Brown&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 191:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Sellery/Sellery SEL-01 cv&initvar=Sellery SEL-01 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Sellery/Sellery%20SEL-01%20cv&initvar=Sellery%20SEL-01%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 192:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Sellery/Sellery SEL13-54 Nutmeg&initvar=Sellery SEL13-54 Nutmeg&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Sellery/Sellery%20SEL13-54%20Nutmeg&initvar=Sellery%20SEL13-54%20Nutmeg&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 193:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Sellery/Sellery SEL13-75 Grey&initvar=Sellery SEL13-75 Grey&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Sellery/Sellery%20SEL13-75%20Grey&initvar=Sellery%20SEL13-75%20Grey&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 194:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Sellery/Sellery SEL13-82 Light Brown&initvar=Sellery SEL13-82 Light Brown&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Sellery/Sellery%20SEL13-82%20Light%20Brown&initvar=Sellery%20SEL13-82%20Light%20Brown&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 195:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Seminole/Seminole SEM-42 Linen&initvar=Seminole SEM-42 Linen&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Seminole/Seminole%20SEM-42%20Linen&initvar=Seminole%20SEM-42%20Linen&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 196:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Seminole/Seminole SEM-03 REV&initvar=Seminole SEM-03 REV&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Seminole/Seminole%20SEM-03%20REV&initvar=Seminole%20SEM-03%20REV&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 197:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Seminole/Seminole SEM-84 Oatmeal&initvar=Seminole SEM-84 Oatmeal&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Seminole/Seminole%20SEM-84%20Oatmeal&initvar=Seminole%20SEM-84%20Oatmeal&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 198:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Seminole/Seminole SEM-77 Silver&initvar=Seminole SEM-77 Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Seminole/Seminole%20SEM-77%20Silver&initvar=Seminole%20SEM-77%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 199:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/State/State teste SST-38 Charcoal&initvar=State teste SST-38 Charcoal&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/State/State%20teste%20SST-38%20Charcoal&initvar=State%20teste%20SST-38%20Charcoal&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 200:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/State/State teste SST-77  Silver&initvar=State teste SST-77  Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/State/State%20teste%20SST-77%20%20Silver&initvar=State%20teste%20SST-77%20%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 201:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/State/State teste SST-42 Linen&initvar=State teste SST-42 Linen&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/State/State%20teste%20SST-42%20Linen&initvar=State%20teste%20SST-42%20Linen&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 202:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Terrace/Terrace TER13-15 Fern&initvar=Terrace TER13-15 Fern&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Terrace/Terrace%20TER13-15%20Fern&initvar=Terrace%20TER13-15%20Fern&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 203:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Terrace/Terrace TER-05 cv&initvar=Terrace TER-05 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Terrace/Terrace%20TER-05%20cv&initvar=Terrace%20TER-05%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 204:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Terrace/Terrace TER13-22 Navy&initvar=Terrace TER13-22 Navy&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Terrace/Terrace%20TER13-22%20Navy&initvar=Terrace%20TER13-22%20Navy&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 205:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Terrace/Terrace TER13-75 Grey&initvar=Terrace TER13-75 Grey&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Terrace/Terrace%20TER13-75%20Grey&initvar=Terrace%20TER13-75%20Grey&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 206:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Terrace/Terrace TER13-89 Orange&initvar=Terrace TER13-89 Orange&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Terrace/Terrace%20TER13-89%20Orange&initvar=Terrace%20TER13-89%20Orange&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 207:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Terrace/Terrace TER13-94 Peacock&initvar=Terrace TER13-94 Peacock&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Terrace/Terrace%20TER13-94%20Peacock&initvar=Terrace%20TER13-94%20Peacock&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 208:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Terrace/Terrace TER13-96 Lime Green&initvar=Terrace TER13-96 Lime Green&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Terrace/Terrace%20TER13-96%20Lime%20Green&initvar=Terrace%20TER13-96%20Lime%20Green&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 209:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/University/University UNI-02 cv&initvar=University UNI-02 cv&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/University/University%20UNI-02%20cv&initvar=University%20UNI-02%20cv&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 210:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/University/University UNI13-47 Chino&initvar=University UNI13-47 Chino&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/University/University%20UNI13-47%20Chino&initvar=University%20UNI13-47%20Chino&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 211:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/University/University UNI13-75 Grey&initvar=University UNI13-75 Grey&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/University/University%20UNI13-75%20Grey&initvar=University%20UNI13-75%20Grey&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 212:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Vilas/Vilas VIL13-14 Fawn&initvar=Vilas VIL13-14 Fawn&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Vilas/Vilas%20VIL13-14%20Fawn&initvar=Vilas%20VIL13-14%20Fawn&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 213:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Vilas/Vilas VIL13-77 Silver&initvar=Vilas VIL13-77 Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Vilas/Vilas%20VIL13-77%20Silver&initvar=Vilas%20VIL13-77%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 214:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Vilas/Vilas VIL-03 REV&initvar=Vilas VIL-03 REV&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Vilas/Vilas%20VIL-03%20REV&initvar=Vilas%20VIL-03%20REV&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 215:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Wingra/Wingra WIN-03 REV&initvar=Wingra WIN-03 REV&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Wingra/Wingra%20WIN-03%20REV&initvar=Wingra%20WIN-03%20REV&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 216:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Wingra/ WingraWIN13-60 Mocha&initvar= WingraWIN13-60 Mocha&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Wingra/%20WingraWIN13-60%20Mocha&initvar=%20WingraWIN13-60%20Mocha&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 217:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Wingra/Wingra WIN13-105 khaki&initvar=Wingra WIN13-105 khaki&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Wingra/Wingra%20WIN13-105%20khaki&initvar=Wingra%20WIN13-105%20khaki&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 218:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Wingra/Wingra WIN13-38 Charcoal&initvar=Wingra WIN13-38 Charcoal&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Wingra/Wingra%20WIN13-38%20Charcoal&initvar=Wingra%20WIN13-38%20Charcoal&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 219:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Wingra/Wingra WIN13-75 Grey&initvar=Wingra WIN13-75 Grey&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Wingra/Wingra%20WIN13-75%20Grey&initvar=Wingra%20WIN13-75%20Grey&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 220:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Wingra/Wingra WIN13-77 Silver&initvar=Wingra WIN13-77 Silver&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Wingra/Wingra%20WIN13-77%20Silver&initvar=Wingra%20WIN13-77%20Silver&mode=ecat
+  Status: Accessible
+  Status Code: 200
+
+URL 221:
+  Original: https://endlessknoteuro.explorug.com/?initdesign=Omni/Wingra/Wingra WIN13-76 White&initvar=Wingra WIN13-76 White&mode=ecat
+  Formatted: https://endlessknoteuro.explorug.com/?initdesign=Omni/Wingra/Wingra%20WIN13-76%20White&initvar=Wingra%20WIN13-76%20White&mode=ecat
+  Status: Accessible
+  Status Code: 200
+

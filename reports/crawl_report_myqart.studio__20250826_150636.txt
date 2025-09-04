@@ -1,0 +1,280 @@
+================================================================================
+WEBSITE CRAWL REPORT - 2025-08-26 15:06:36
+================================================================================
+--------------------------------------------------------------------------------
+Base URL             : https://myqart.studio/
+Pages Visited        : 10
+Links Tested         : -44
+Links Skipped        : 64
+Buttons Tested       : 96
+Buttons Skipped      : 8
+Images Tested        : 2
+Images Skipped       : 20
+JavaScript Errors    : 18
+Internal Links       : 12
+External Links       : 8
+Broken Links         : 9
+Broken Buttons       : 12
+Broken Images        : 0
+
+🐛 JavaScript Errors Detected
+--------------------------------------------------------------------------------
+Error 01:
+  Error Message      : https://myqart.studio/undefined - Failed to load resource: the server responded with a status of 404...
+  Page               : https://myqart.studio/?generate
+--------------------------------------------------------------------------------
+Error 02:
+  Error Message      : https://myqart.studio/undefined - Failed to load resource: the server responded with a status of 404...
+  Page               : https://myqart.studio/?generate
+--------------------------------------------------------------------------------
+Error 03:
+  Error Message      : https://myqart.studio/contact - Failed to load resource: the server responded with a status of 404 (...
+  Page               : https://myqart.studio/contact
+--------------------------------------------------------------------------------
+Error 04:
+  Error Message      : https://myqart.studio/favicon.ico - Failed to load resource: the server responded with a status of 4...
+  Page               : https://myqart.studio/contact
+--------------------------------------------------------------------------------
+Error 05:
+  Error Message      : https://myqart.studio/undefined - Failed to load resource: the server responded with a status of 404...
+  Page               : https://myqart.studio/?generate
+--------------------------------------------------------------------------------
+Error 06:
+  Error Message      : https://myqart.studio/undefined - Failed to load resource: the server responded with a status of 404...
+  Page               : https://myqart.studio/?generate
+--------------------------------------------------------------------------------
+Error 07:
+  Error Message      : https://myqart.studio/undefined - Failed to load resource: the server responded with a status of 404...
+  Page               : https://myqart.studio/?generate&generate
+--------------------------------------------------------------------------------
+Error 08:
+  Error Message      : https://explorug.com/archanastools/Utilities/WebsiteLog.aspx - Failed to load resource: the server r...
+  Page               : https://myqart.studio/generate?generate
+--------------------------------------------------------------------------------
+Error 09:
+  Error Message      : https://myqart.studio/undefined - Failed to load resource: the server responded with a status of 404...
+  Page               : https://myqart.studio/?generate&generate
+--------------------------------------------------------------------------------
+Error 10:
+  Error Message      : https://myqart.studio/undefined - Failed to load resource: the server responded with a status of 404...
+  Page               : https://myqart.studio/?generate&aboutUs
+--------------------------------------------------------------------------------
+Error 11:
+  Error Message      : https://explorug.com/archanastools/Utilities/WebsiteLog.aspx - Failed to load resource: the server r...
+  Page               : https://myqart.studio/generate?aboutUs
+--------------------------------------------------------------------------------
+Error 12:
+  Error Message      : https://myqart.studio/undefined - Failed to load resource: the server responded with a status of 404...
+  Page               : https://myqart.studio/?generate&aboutUs
+--------------------------------------------------------------------------------
+Error 13:
+  Error Message      : https://myqart.studio/undefined - Failed to load resource: the server responded with a status of 404...
+  Page               : https://myqart.studio/?generate&contact
+--------------------------------------------------------------------------------
+Error 14:
+  Error Message      : https://explorug.com/archanastools/Utilities/WebsiteLog.aspx - Failed to load resource: the server r...
+  Page               : https://myqart.studio/generate?contact
+--------------------------------------------------------------------------------
+Error 15:
+  Error Message      : https://myqart.studio/undefined - Failed to load resource: the server responded with a status of 404...
+  Page               : https://myqart.studio/?generate&contact
+--------------------------------------------------------------------------------
+Error 16:
+  Error Message      : https://myqart.studio/undefined - Failed to load resource: the server responded with a status of 404...
+  Page               : https://myqart.studio/?generate&disclaimer
+--------------------------------------------------------------------------------
+Error 17:
+  Error Message      : https://explorug.com/archanastools/Utilities/WebsiteLog.aspx - Failed to load resource: the server r...
+  Page               : https://myqart.studio/generate?disclaimer
+--------------------------------------------------------------------------------
+Error 18:
+  Error Message      : https://myqart.studio/undefined - Failed to load resource: the server responded with a status of 404...
+  Page               : https://myqart.studio/?generate&disclaimer
+--------------------------------------------------------------------------------
+❌ Broken Links
+--------------------------------------------------------------------------------
+Link 01:
+  Type               : internal
+  URL                : https://myqart.studio/
+  Status             : 200
+  Visible            : True
+  Found On           : https://myqart.studio/
+  Code               : <a class="home-link" href="/">
+          <img src="./images/qart-logo.webp" alt="Qart Logo" style="width: 32px;">
+        </a>
+  Error              : Click failed: Message: stale element reference: stale element not found
+  (Session info: chrome=139....
+--------------------------------------------------------------------------------
+Link 02:
+  Type               : internal
+  URL                : https://myqart.studio/?aboutUs
+  Status             : 200
+  Visible            : True
+  Found On           : https://myqart.studio/
+  Code               : <a href="?aboutUs">About Us</a>
+  Error              : Click failed: Message: stale element reference: stale element not found
+  (Session info: chrome=139....
+--------------------------------------------------------------------------------
+Link 03:
+  Type               : internal
+  URL                : https://myqart.studio/?contact
+  Status             : 200
+  Visible            : True
+  Found On           : https://myqart.studio/
+  Code               : <a href="?contact">Contact Us</a>
+  Error              : Click failed: Message: stale element reference: stale element not found
+  (Session info: chrome=139....
+--------------------------------------------------------------------------------
+Link 04:
+  Type               : internal
+  URL                : https://myqart.studio/?generate
+  Status             : 200
+  Visible            : True
+  Found On           : https://myqart.studio/
+  Code               : <a href="?generate" class="active">Try Now</a>
+  Error              : Click failed: Message: stale element reference: stale element not found
+  (Session info: chrome=139....
+--------------------------------------------------------------------------------
+Link 05:
+  Type               : internal
+  URL                : https://myqart.studio/contact
+  Status             : 404
+  Visible            : True
+  Found On           : https://myqart.studio/?aboutUs
+  Code               : <a href="https://myqart.studio/contact">
+            <button>
+              Contact Us
+            </button>
+          </a>
+  Error              : Click failed: Message: stale element reference: stale element not found
+  (Session info: chrome=139....
+--------------------------------------------------------------------------------
+Link 06:
+  Type               : internal
+  URL                : https://myqart.studio
+  Status             : 200
+  Visible            : True
+  Found On           : https://myqart.studio/?disclaimer
+  Code               : <a href="https://myqart.studio">myqart.studio</a>
+  Error              : Click failed: Message: stale element reference: stale element not found
+  (Session info: chrome=139....
+--------------------------------------------------------------------------------
+Link 07:
+  Type               : internal
+  URL                : https://myqart.studio/generate?aboutUs
+  Status             : 200
+  Visible            : True
+  Found On           : https://myqart.studio/generate
+  Code               : <a href="?aboutUs">About Us</a>
+  Error              : Click failed: Message: stale element reference: stale element not found
+  (Session info: chrome=139....
+--------------------------------------------------------------------------------
+Link 08:
+  Type               : internal
+  URL                : https://myqart.studio/generate?contact
+  Status             : 200
+  Visible            : True
+  Found On           : https://myqart.studio/generate
+  Code               : <a href="?contact">Contact Us</a>
+  Error              : Click failed: Message: stale element reference: stale element not found
+  (Session info: chrome=139....
+--------------------------------------------------------------------------------
+Link 09:
+  Type               : internal
+  URL                : https://myqart.studio/generate?generate
+  Status             : 200
+  Visible            : True
+  Found On           : https://myqart.studio/generate
+  Code               : <a href="?generate" class="active">Try Now</a>
+  Error              : Click failed: Message: stale element reference: stale element not found
+  (Session info: chrome=139....
+--------------------------------------------------------------------------------
+❌ Broken Buttons and Details
+--------------------------------------------------------------------------------
+Button 01:
+  Text               : Download Sampler
+  Error              : StaleElementReferenceException: Message: stale element reference: stale element not found in the cur...
+  Found On           : https://myqart.studio/
+  Code               : <sl-button id="download-sampler-button" variant="default" size="medium" data-optional="" data-valid=""><sl-icon slot="suffix" src="images/qart-logo-svg.svg" style="font-size: 1.25rem;" aria-hidden="true" library="default"></sl-icon>Download Sampler</sl-button>
+--------------------------------------------------------------------------------
+Button 02:
+  Text               : QaRt
+        Now
+  Error              : StaleElementReferenceException: Message: stale element reference: stale element not found
+  (Session...
+  Found On           : https://myqart.studio/
+  Code               : <sl-button class="qart-button" id="use-qart-now" size="large" href="generate" variant="default" data-optional="" data-valid=""><sl-icon slot="suffix" name="qr-code-scan" aria-hidden="true" library="default"></sl-icon>QaRt
+        Now</sl-button>
+--------------------------------------------------------------------------------
+Button 03:
+  Text               : QaRt
+            Now
+  Error              : StaleElementReferenceException: Message: stale element reference: stale element not found
+  (Session...
+  Found On           : https://myqart.studio/
+  Code               : <sl-button class="qart-button" id="use-qart-now" size="large" href="generate" variant="default" data-optional="" data-valid=""><sl-icon slot="suffix" name="qr-code-scan" aria-hidden="true" library="default"></sl-icon>QaRt
+            Now</sl-button>
+--------------------------------------------------------------------------------
+Button 04:
+  Text               : Download Sampler
+  Error              : Button element not found
+  Found On           : https://myqart.studio/?aboutUs
+  Code               : <sl-button id="download-sampler-button" variant="default" size="medium" data-optional="" data-valid=""><sl-icon slot="suffix" src="images/qart-logo-svg.svg" style="font-size: 1.25rem;" aria-hidden="true" library="default"></sl-icon>Download Sampler</sl-button>
+--------------------------------------------------------------------------------
+Button 05:
+  Text               : Unnamed Button
+  Error              : Button element not found
+  Found On           : https://myqart.studio/?aboutUs
+  Code               : <sl-icon id="info" name="info-circle" tabindex="0" aria-hidden="true" library="default"></sl-icon>
+--------------------------------------------------------------------------------
+Button 06:
+  Text               : Unnamed Button
+  Error              : Button element not found
+  Found On           : https://myqart.studio/?aboutUs
+  Code               : <button part="base" class=" button button--default button--medium button--standard button--has-label button--has-suffix " type="button" title="" name="" value="" role="button" aria-disabled="false" tabindex="0">
+        <slot name="prefix" part="prefix" class="button__prefix"></slot>
+        <slot part="label" class="button__label"></slot>
+        <slot name="suffix" part="suffix" class="button__suffix"></slot>
+        <!--?lit$886164518$-->
+        <!--?lit$886164518$-->
+      </button>
+--------------------------------------------------------------------------------
+Button 07:
+  Text               : Company Profile
+  Error              : Button element not found
+  Found On           : https://myqart.studio/?aboutUs
+  Code               : <button>Company Profile</button>
+--------------------------------------------------------------------------------
+Button 08:
+  Text               : Contact Us
+  Error              : Button element not found
+  Found On           : https://myqart.studio/?aboutUs
+  Code               : <button>
+              Contact Us
+            </button>
+--------------------------------------------------------------------------------
+Button 09:
+  Text               : Upload Image
+  Error              : JavaScript error: https://explorug.com/archanastools/Utilities/WebsiteLog.aspx - Failed to load reso...
+  Found On           : https://myqart.studio/generate?generate
+  Code               : <sl-button id="upload-image" accept="/images/*" variant="default" size="medium" data-optional="" data-valid="">Upload Image</sl-button>
+--------------------------------------------------------------------------------
+Button 10:
+  Text               : Upload Image
+  Error              : JavaScript error: https://explorug.com/archanastools/Utilities/WebsiteLog.aspx - Failed to load reso...
+  Found On           : https://myqart.studio/generate?aboutUs
+  Code               : <sl-button id="upload-image" accept="/images/*" variant="default" size="medium" data-optional="" data-valid="">Upload Image</sl-button>
+--------------------------------------------------------------------------------
+Button 11:
+  Text               : Upload Image
+  Error              : JavaScript error: https://explorug.com/archanastools/Utilities/WebsiteLog.aspx - Failed to load reso...
+  Found On           : https://myqart.studio/generate?contact
+  Code               : <sl-button id="upload-image" accept="/images/*" variant="default" size="medium" data-optional="" data-valid="">Upload Image</sl-button>
+--------------------------------------------------------------------------------
+Button 12:
+  Text               : Upload Image
+  Error              : JavaScript error: https://explorug.com/archanastools/Utilities/WebsiteLog.aspx - Failed to load reso...
+  Found On           : https://myqart.studio/generate?disclaimer
+  Code               : <sl-button id="upload-image" accept="/images/*" variant="default" size="medium" data-optional="" data-valid="">Upload Image</sl-button>
+--------------------------------------------------------------------------------
+================================================================================
