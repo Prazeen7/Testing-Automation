@@ -3,8 +3,8 @@ import os
 import json
 from datetime import datetime
 from urllib.parse import urlparse, urljoin
+from bs4 import BeautifulSoup
 from selenium import webdriver
-from webdriver_manager.chrome import ChromeDriverManager
 from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
@@ -24,8 +24,160 @@ import time
 import re
 import base64
 import hashlib
+import threading
+import uuid
+from queue import Queue
+from flask import Response, stream_with_context
 
 app = Flask(__name__)
+
+# --- SESSION MANAGEMENT FOR PERSISTENT CRAWLS ---
+# In-memory cache for active sessions (for thread/driver references)
+crawl_sessions_cache = {}  # Store non-serializable session data
+session_lock = threading.Lock()
+
+def get_sessions_dict():
+    """Get Modal Dict for session storage, falls back to in-memory dict for local dev"""
+    # Try to get Modal Dict from Flask config (available when deployed on Modal)
+    modal_dict = app.config.get('MODAL_SESSIONS_DICT')
+    if modal_dict is not None:
+        return modal_dict
+
+    # Fallback to in-memory dict for local development
+    if not hasattr(app, '_local_sessions_dict'):
+        app._local_sessions_dict = {}
+    return app._local_sessions_dict
+
+class CrawlSession:
+    """Manages a single crawl session that can survive frontend refreshes"""
+    def __init__(self, session_id, base_url):
+        self.session_id = session_id
+        self.base_url = base_url
+        self.status = "initializing"  # initializing, running, completed, error, stopped
+        self.progress = 0
+        self.current_page = ""
+        self.logs = []
+        self.crawler = None
+        self.report = None
+        self.screenshot = None
+        self.issues = []
+        self.summary = {}
+        self.error = None
+        self.thread = None
+        self.driver = None
+        self.should_stop = False  # Flag to signal the crawler to stop
+        self.created_at = datetime.now()
+        self.completed_at = None
+        self.log_filename = None  # Persistent log file name
+        self.report_filename = None  # Persistent report file name
+
+    def add_log(self, message):
+        """Add a log message to the session"""
+        timestamp = datetime.now().strftime("%H:%M:%S")
+        log_entry = f"[{timestamp}] {message}"
+        self.logs.append(log_entry)
+
+    def to_dict(self):
+        """Convert session to dictionary for JSON response"""
+        return {
+            'session_id': self.session_id,
+            'base_url': self.base_url,
+            'status': self.status,
+            'progress': self.progress,
+            'current_page': self.current_page,
+            'logs': self.logs[-50:],  # Last 50 logs
+            'report': self.report,
+            'screenshot': self.screenshot,
+            'issues': self.issues,
+            'summary': self.summary,
+            'error': self.error,
+            'log_filename': self.log_filename,
+            'report_filename': self.report_filename,
+            'created_at': self.created_at.isoformat(),
+            'completed_at': self.completed_at.isoformat() if self.completed_at else None
+        }
+
+    def serialize(self):
+        """Serialize session for storage in Modal Dict (all data, excluding non-serializable fields)"""
+        return {
+            'session_id': self.session_id,
+            'base_url': self.base_url,
+            'status': self.status,
+            'progress': self.progress,
+            'current_page': self.current_page,
+            'logs': self.logs,  # Store ALL logs for persistence
+            'report': self.report,
+            'screenshot': self.screenshot,
+            'issues': self.issues,
+            'summary': self.summary,
+            'error': self.error,
+            'should_stop': self.should_stop,
+            'log_filename': self.log_filename,
+            'report_filename': self.report_filename,
+            'created_at': self.created_at.isoformat(),
+            'completed_at': self.completed_at.isoformat() if self.completed_at else None
+        }
+
+    @classmethod
+    def deserialize(cls, data):
+        """Deserialize session from Modal Dict storage"""
+        session = cls(data['session_id'], data['base_url'])
+        session.status = data.get('status', 'initializing')
+        session.progress = data.get('progress', 0)
+        session.current_page = data.get('current_page', '')
+        session.logs = data.get('logs', [])
+        session.report = data.get('report')
+        session.screenshot = data.get('screenshot')
+        session.issues = data.get('issues', [])
+        session.summary = data.get('summary', {})
+        session.error = data.get('error')
+        session.should_stop = data.get('should_stop', False)
+        session.log_filename = data.get('log_filename')
+        session.report_filename = data.get('report_filename')
+
+        # Parse datetime strings
+        created_at_str = data.get('created_at')
+        if created_at_str:
+            session.created_at = datetime.fromisoformat(created_at_str)
+
+        completed_at_str = data.get('completed_at')
+        if completed_at_str:
+            session.completed_at = datetime.fromisoformat(completed_at_str)
+
+        return session
+
+# --- SESSION STORAGE HELPERS ---
+def save_session(session):
+    """Save session to persistent storage (Modal Dict or local fallback)"""
+    sessions_dict = get_sessions_dict()
+    sessions_dict[session.session_id] = session.serialize()
+
+def load_session(session_id):
+    """Load session from persistent storage"""
+    sessions_dict = get_sessions_dict()
+    session_data = sessions_dict.get(session_id)
+
+    if not session_data:
+        return None
+
+    # Deserialize the session
+    session = CrawlSession.deserialize(session_data)
+
+    # Restore non-serializable fields from cache if available
+    cached = crawl_sessions_cache.get(session_id, {})
+    session.thread = cached.get('thread')
+    session.driver = cached.get('driver')
+    session.crawler = cached.get('crawler')
+
+    return session
+
+def cache_session_runtime(session):
+    """Cache non-serializable runtime objects (thread, driver, crawler)"""
+    crawl_sessions_cache[session.session_id] = {
+        'thread': session.thread,
+        'driver': session.driver,
+        'crawler': session.crawler
+    }
 
 # --- CONFIG ---
 WAIT_TIME = 5  # Increased for Lit rendering
@@ -33,10 +185,214 @@ SCROLL_PAUSE_TIME = 3  # Increased for dynamic content
 REQUEST_TIMEOUT = 15
 JS_LOAD_TIMEOUT = 40  # Increased for Lit
 AJAX_WAIT_TIME = 7  # Increased for Lit
-CONSOLE_LOG_FILE = "console_log.txt"
+
+# --- PERSISTENT STORAGE CONFIGURATION ---
+def get_storage_path():
+    """Get the appropriate storage path for logs and reports"""
+    # On Modal, use /data volume; locally use current directory
+    if os.path.exists('/data'):
+        return '/data'
+    return '.'
+
+def get_logs_directory():
+    """Get or create the logs directory"""
+    storage_path = get_storage_path()
+    logs_dir = os.path.join(storage_path, 'crawl_logs')
+    os.makedirs(logs_dir, exist_ok=True)
+    return logs_dir
+
+def get_timestamped_filename(session_id, base_url, file_type='log'):
+    """Generate timestamped filename for session logs/reports"""
+    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+    # Clean URL for filename
+    domain = urlparse(base_url).netloc.replace(':', '_').replace('.', '_')
+    extension = 'txt' if file_type == 'log' else 'txt'
+    return f"{timestamp}_{domain}_{session_id[:8]}.{extension}"
+
+CONSOLE_LOG_FILE = "console_log.txt"  # Temporary log file
+
+def run_crawler_background(session_id):
+    """Run crawler in background thread"""
+    session = load_session(session_id)
+    if not session:
+        return
+
+    driver = None
+    try:
+        session.status = "running"
+        session.add_log(f"Starting crawl for {session.base_url}")
+        save_session(session)  # Save status update
+
+        # Initialize crawler with session reference
+        crawler = Crawler(session=session)
+        session.crawler = crawler
+
+        # Open console log file
+        with open(CONSOLE_LOG_FILE, 'w', encoding='utf-8') as f:
+            f.write(f"CRAWL STARTED: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+            f.write("=" * 90 + "\n")
+
+        # Setup driver
+        session.add_log("Initializing WebDriver...")
+        driver = crawler.setup_driver()
+        session.driver = driver  # Store driver in session for stopping
+        wait = WebDriverWait(driver, WAIT_TIME)
+
+        # Cache runtime objects and save session state
+        cache_session_runtime(session)
+        save_session(session)
+
+        # Check if stop was requested
+        if session.should_stop:
+            session.status = "stopped"
+            session.add_log("Crawl stopped by user")
+            save_session(session)
+            return
+
+        # Parse URL
+        parsed_url = urlparse(session.base_url)
+        base_domain = parsed_url.netloc
+
+        # Run crawler
+        session.add_log(f"Crawling domain: {base_domain}")
+        save_session(session)
+        crawler.crawl_page(session.base_url, 0, driver, wait, base_domain)
+
+        # Check if stop was requested after crawling
+        if session.should_stop:
+            session.status = "stopped"
+            session.add_log("Crawl stopped by user")
+            save_session(session)
+            return
+
+        # Generate report
+        session.add_log("Generating report...")
+        session.report = crawler.generate_report(session.base_url)
+        save_session(session)
+
+        # Take screenshot
+        session.add_log("Taking screenshot...")
+        try:
+            driver.get(session.base_url)
+            time.sleep(3)
+            screenshot = driver.get_screenshot_as_base64()
+            session.screenshot = f"data:image/png;base64,{screenshot}"
+        except Exception as e:
+            session.add_log(f"Screenshot failed: {str(e)}")
+
+        # Compile issues
+        session.issues = []
+
+        for link in crawler.broken_links:
+            session.issues.append({
+                'type': 'Broken Link',
+                'description': f"Status: {link['status_code']} - {link.get('text', 'No text')}",
+                'url': link['url'],
+                'details': f"Found on: {link['found_on_page']}",
+                'tag': link.get('tag_name', 'Unknown'),
+                'query_based': link.get('is_query_based', False)
+            })
+
+        for button in crawler.broken_buttons:
+            session.issues.append({
+                'type': 'Broken Button',
+                'description': f"{button['error']} - '{button['button_text']}'",
+                'url': None,
+                'details': f"Found on: {button['found_on_page']}",
+                'tag': button.get('tag_name', 'Unknown')
+            })
+
+        for img in crawler.broken_images:
+            session.issues.append({
+                'type': 'Broken Image',
+                'description': f"Status: {img['status_code']}",
+                'url': img['src'],
+                'details': f"Found on: {img['found_on_page']}",
+                'tag': img.get('tag_name', 'Unknown')
+            })
+
+        for error in crawler.js_errors:
+            session.issues.append({
+                'type': 'JavaScript Error',
+                'description': error['message'][:100] + ('...' if len(error['message']) > 100 else ''),
+                'url': None,
+                'details': f"Page: {error['page']}"
+            })
+
+        # Summary
+        session.summary = {
+            'total_issues': len(session.issues),
+            'broken_links': len(crawler.broken_links),
+            'broken_buttons': len(crawler.broken_buttons),
+            'broken_images': len(crawler.broken_images),
+            'js_errors': len(crawler.js_errors),
+            'download_links': len(crawler.download_links),
+            'upload_elements': len(crawler.upload_elements)
+        }
+
+        # Save logs to temporary file
+        with open(CONSOLE_LOG_FILE, 'a', encoding='utf-8') as f:
+            f.write("\n".join(crawler.console_output) + "\n")
+
+        # Save to persistent storage with timestamp
+        try:
+            logs_dir = get_logs_directory()
+
+            # Save console logs
+            log_filename = get_timestamped_filename(session_id, session.base_url, 'log')
+            log_path = os.path.join(logs_dir, log_filename)
+            with open(log_path, 'w', encoding='utf-8') as f:
+                f.write(f"CRAWL STARTED: {session.created_at.strftime('%Y-%m-%d %H:%M:%S')}\n")
+                f.write("=" * 90 + "\n")
+                f.write("\n".join(crawler.console_output) + "\n")
+            session.add_log(f"Logs saved to: {log_filename}")
+
+            # Save detailed report
+            report_filename = get_timestamped_filename(session_id, session.base_url, 'report')
+            report_path = os.path.join(logs_dir, report_filename)
+            with open(report_path, 'w', encoding='utf-8') as f:
+                f.write(session.report)
+            session.add_log(f"Report saved to: {report_filename}")
+
+            # Store filenames in session for retrieval
+            session.log_filename = log_filename
+            session.report_filename = report_filename
+
+        except Exception as e:
+            session.add_log(f"Warning: Failed to save to persistent storage: {str(e)}")
+
+        session.status = "completed"
+        session.progress = 100
+        session.completed_at = datetime.now()
+        session.add_log("Crawl completed successfully!")
+        save_session(session)
+
+    except Exception as e:
+        session.status = "error"
+        session.error = str(e)
+        session.add_log(f"Error: {str(e)}")
+        save_session(session)
+
+        if session.crawler:
+            session.crawler.log_with_timestamp(f"Crawler error: {str(e)}", "ERROR")
+            with open(CONSOLE_LOG_FILE, 'a', encoding='utf-8') as f:
+                f.write("\n".join(session.crawler.console_output) + "\n")
+
+    finally:
+        if driver:
+            try:
+                driver.quit()
+            except:
+                pass
+        # Final save to ensure session state is persisted
+        try:
+            save_session(session)
+        except:
+            pass
 
 class Crawler:
-    def __init__(self):
+    def __init__(self, session=None):
+        self.session = session  # Reference to CrawlSession for progress updates
         self.visited = set()
         self.checked_links = set()
         self.checked_buttons = set()
@@ -55,7 +411,14 @@ class Crawler:
 
     def setup_driver(self):
         """Setup Chrome driver with performance logging for network tab tracking"""
+        import os
+
         options = Options()
+
+        # Explicitly set Chrome binary location for cloud environments (Modal, Docker, etc.)
+        if os.path.exists("/usr/bin/google-chrome"):
+            options.binary_location = "/usr/bin/google-chrome"
+
         options.add_argument("--headless")
         options.add_argument("--no-sandbox")
         options.add_argument("--disable-dev-shm-usage")
@@ -70,9 +433,16 @@ class Crawler:
         options.add_argument("--disable-backgrounding-occluded-windows")
         options.add_argument("--window-size=1200,800")
         options.set_capability('goog:loggingPrefs', {'performance': 'ALL'})
-        
+
         try:
-            service = Service(ChromeDriverManager().install())
+            # Use pre-installed ChromeDriver if available (Modal/Docker), otherwise use webdriver-manager
+            if os.path.exists("/usr/local/bin/chromedriver"):
+                service = Service("/usr/local/bin/chromedriver")
+            else:
+                # Fallback to webdriver-manager for local development
+                from webdriver_manager.chrome import ChromeDriverManager
+                service = Service(ChromeDriverManager().install())
+
             driver = webdriver.Chrome(service=service, options=options)
             driver.set_page_load_timeout(JS_LOAD_TIMEOUT)
             driver.implicitly_wait(10)
@@ -95,6 +465,10 @@ class Crawler:
             'message': message,
             'formatted': formatted_message
         })
+
+        # Also log to session if available
+        if self.session:
+            self.session.add_log(f"[{level}] {message}")
         with open(CONSOLE_LOG_FILE, 'a', encoding='utf-8') as f:
             f.write(formatted_message + '\n')
 
@@ -1359,10 +1733,35 @@ class Crawler:
         
     def crawl_page(self, url, depth, driver, wait, base_domain):
         """Enhanced crawling with network tab tracking"""
+        # Check stop flag BEFORE processing this page
+        if self.session:
+            # Reload session to get latest stop flag from persistent storage
+            try:
+                updated_session = load_session(self.session.session_id)
+                if updated_session and updated_session.should_stop:
+                    self.log_with_timestamp("Stop flag detected - terminating crawl", "INFO")
+                    self.session.should_stop = True
+                    return
+            except Exception as e:
+                self.log_with_timestamp(f"Failed to check stop flag: {str(e)}", "WARNING")
+
         if url in self.visited:
             self.log_with_timestamp(f"Skipping page {url}: Already visited", "INFO")
             return
         self.visited.add(url)
+
+        # Update session progress
+        if self.session:
+            self.session.current_page = url
+            # Estimate progress (not perfect but gives feedback)
+            self.session.progress = min(90, len(self.visited) * 10)
+            # Save session state periodically (every 5 pages to avoid too many saves)
+            if len(self.visited) % 5 == 0:
+                try:
+                    save_session(self.session)
+                except Exception as e:
+                    self.log_with_timestamp(f"Failed to save session: {str(e)}", "WARNING")
+
         print(f"\n{'='*90}")
         print(f"🚀 CRAWLING JS-HEAVY SITE: {url}")
         print(f"📊 DEPTH: {depth} | PAGES VISITED: {len(self.visited)} | JS ERRORS: {len(self.js_errors)}")
@@ -1496,6 +1895,147 @@ class Crawler:
 def index():
     """Serve the main HTML dashboard"""
     return render_template('index.html')
+
+@app.route('/start-crawl', methods=['POST'])
+def start_crawl():
+    """Start a new crawl session in the background"""
+    data = request.get_json()
+    base_url = data.get('base_url')
+
+    if not base_url:
+        return jsonify({'error': 'Base URL is required'}), 400
+
+    # Create new session
+    session_id = str(uuid.uuid4())
+
+    with session_lock:
+        session = CrawlSession(session_id, base_url)
+
+        # Save session to persistent storage
+        save_session(session)
+
+        # Start crawler in background thread
+        thread = threading.Thread(target=run_crawler_background, args=(session_id,), daemon=True)
+        thread.start()
+        session.thread = thread
+
+        # Cache runtime objects
+        cache_session_runtime(session)
+
+    return jsonify({
+        'session_id': session_id,
+        'status': 'started',
+        'message': 'Crawl started in background'
+    })
+
+@app.route('/session/<session_id>', methods=['GET'])
+def get_session(session_id):
+    """Get current state of a crawl session"""
+    session = load_session(session_id)
+
+    if not session:
+        return jsonify({'error': 'Session not found'}), 404
+
+    return jsonify(session.to_dict())
+
+@app.route('/stop-session/<session_id>', methods=['POST'])
+def stop_session(session_id):
+    """Stop an active crawl session"""
+    session = load_session(session_id)
+
+    if not session:
+        return jsonify({'error': 'Session not found'}), 404
+
+    if session.status not in ['running', 'initializing']:
+        return jsonify({'error': 'Session is not running'}), 400
+
+    try:
+        # Set the stop flag in persistent storage
+        session.should_stop = True
+        session.add_log("Stop requested by user...")
+        save_session(session)  # CRITICAL: Save immediately so background thread sees it
+
+        # Try to access driver from cache (may not exist in Modal's stateless environment)
+        cached = crawl_sessions_cache.get(session_id, {})
+        driver = cached.get('driver')
+
+        if driver:
+            try:
+                driver.quit()
+                session.add_log("WebDriver closed")
+            except Exception as e:
+                session.add_log(f"Error closing WebDriver: {str(e)}")
+        else:
+            session.add_log("WebDriver not found in cache - relying on should_stop flag")
+
+        # Update session status
+        session.status = "stopped"
+        session.completed_at = datetime.now()
+        session.add_log("Session stop signal sent. Background process will terminate.")
+        save_session(session)
+
+        # Clean up cache
+        if session_id in crawl_sessions_cache:
+            del crawl_sessions_cache[session_id]
+
+        return jsonify({
+            'success': True,
+            'message': 'Session stop signal sent',
+            'session': session.to_dict()
+        })
+
+    except Exception as e:
+        session.add_log(f"Error stopping session: {str(e)}")
+        save_session(session)
+        return jsonify({'error': f'Failed to stop session: {str(e)}'}), 500
+
+@app.route('/stream-progress/<session_id>')
+def stream_progress(session_id):
+    """Server-Sent Events endpoint to stream crawl progress"""
+
+    def generate():
+        """Generate SSE stream"""
+        session = load_session(session_id)
+
+        if not session:
+            yield f"data: {json.dumps({'error': 'Session not found'})}\n\n"
+            return
+
+        # Send initial state
+        yield f"data: {json.dumps(session.to_dict())}\n\n"
+
+        # Keep streaming updates while crawl is running
+        last_log_count = 0
+        while session.status in ['initializing', 'running']:
+            time.sleep(1)  # Update every second
+
+            # Reload session from persistent storage to get latest state
+            session = load_session(session_id)
+            if not session:
+                break
+
+            # Check if there are new logs
+            if len(session.logs) > last_log_count or session.status != 'running':
+                last_log_count = len(session.logs)
+                yield f"data: {json.dumps(session.to_dict())}\n\n"
+
+        # Reload final state and send
+        session = load_session(session_id)
+        if session:
+            yield f"data: {json.dumps(session.to_dict())}\n\n"
+
+        # Send completion message
+        yield f"data: {json.dumps({'complete': True})}\n\n"
+
+    return Response(
+        stream_with_context(generate()),
+        mimetype='text/event-stream',
+        headers={
+            'Cache-Control': 'no-cache',
+            'X-Accel-Buffering': 'no',
+            'Connection': 'keep-alive'
+        }
+    )
 
 @app.route('/run-crawler', methods=['POST'])
 def run_crawler():
@@ -1642,10 +2182,10 @@ def take_screenshot():
     """Take a screenshot of a URL"""
     data = request.get_json()
     url = data.get('url')
-    
+
     if not url:
         return jsonify({'error': 'URL is required'}), 400
-    
+
     crawler = Crawler()
     driver = None
     try:
@@ -1657,14 +2197,445 @@ def take_screenshot():
             'screenshot': f'data:image/png;base64,{screenshot}',
             'url': url
         })
-        
+
     except Exception as e:
         crawler.log_with_timestamp(f"Screenshot error: {str(e)}", "ERROR")
         return jsonify({'error': str(e)}), 500
-        
+
     finally:
         if driver:
             driver.quit()
+
+@app.route('/check-footer-link', methods=['POST'])
+def check_footer_link():
+    """Check if a footer link is accessible via HTTP request"""
+    data = request.get_json()
+    url = data.get('url')
+
+    if not url:
+        return jsonify({'error': 'URL is required'}), 400
+
+    try:
+        # Use a more realistic browser user agent and headers
+        headers = {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+            'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+            'Accept-Language': 'en-US,en;q=0.5',
+            'Accept-Encoding': 'gzip, deflate, br',
+            'Connection': 'keep-alive',
+            'Upgrade-Insecure-Requests': '1',
+        }
+
+        # For some sites, HEAD requests are blocked or return errors, so try GET first
+        session = requests.Session()
+        
+        # First try GET request directly (many sites don't like HEAD requests)
+        response = session.get(url, allow_redirects=True, timeout=REQUEST_TIMEOUT, headers=headers)
+        
+        is_accessible = response.status_code < 400
+        status_code = response.status_code
+
+        # Get content type
+        content_type = response.headers.get('content-type', '').lower()
+        content_disposition = response.headers.get('content-disposition', '').lower()
+
+        # Check if it's a download
+        is_download = 'attachment' in content_disposition or content_type in [
+            'application/pdf', 'application/octet-stream', 'application/zip',
+            'application/x-rar-compressed', 'application/msword',
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+        ]
+
+        # Return the exact HTTP status and reason
+        error_message = None
+        if not is_accessible:
+            # Return the exact HTTP status code and reason
+            error_message = f"HTTP {status_code}"
+            if hasattr(response, 'reason') and response.reason:
+                error_message += f" {response.reason}"
+
+        return jsonify({
+            'success': True,
+            'accessible': is_accessible,
+            'status_code': status_code,
+            'content_type': content_type,
+            'is_download': is_download,
+            'error': error_message,
+            'url': url
+        })
+
+    except requests.exceptions.Timeout:
+        return jsonify({
+            'success': True,
+            'accessible': False,
+            'status_code': 'TIMEOUT',
+            'error': 'Request timeout',
+            'url': url
+        })
+
+    except requests.exceptions.ConnectionError as e:
+        return jsonify({
+            'success': True,
+            'accessible': False,
+            'status_code': 'CONNECTION_ERROR',
+            'error': str(e),
+            'url': url
+        })
+
+    except requests.exceptions.SSLError as e:
+        return jsonify({
+            'success': True,
+            'accessible': False,
+            'status_code': 'SSL_ERROR',
+            'error': str(e),
+            'url': url
+        })
+
+    except requests.exceptions.RequestException as e:
+        return jsonify({
+            'success': True,
+            'accessible': False,
+            'status_code': 'REQUEST_ERROR',
+            'error': str(e),
+            'url': url
+        })
+
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+        
+@app.route('/debug-link', methods=['POST'])
+def debug_link():
+    """Debug endpoint to test link accessibility with different methods"""
+    data = request.get_json()
+    url = data.get('url')
+    
+    if not url:
+        return jsonify({'error': 'URL is required'}), 400
+    
+    results = {}
+    headers = {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+    }
+    
+    session = requests.Session()
+    
+    # Test HEAD request
+    try:
+        head_response = session.head(url, allow_redirects=True, timeout=10, headers=headers)
+        results['head'] = {
+            'status_code': head_response.status_code,
+            'headers': dict(head_response.headers),
+            'success': head_response.status_code < 400
+        }
+    except Exception as e:
+        results['head'] = {'error': str(e)}
+    
+    # Test GET request
+    try:
+        get_response = session.get(url, allow_redirects=True, timeout=10, headers=headers)
+        results['get'] = {
+            'status_code': get_response.status_code,
+            'headers': dict(get_response.headers),
+            'content_type': get_response.headers.get('content-type'),
+            'success': get_response.status_code < 400,
+            'content_preview': get_response.text[:500] if get_response.text else None
+        }
+    except Exception as e:
+        results['get'] = {'error': str(e)}
+    
+    return jsonify(results)
+
+@app.route('/get-link-preview', methods=['POST'])
+def get_link_preview():
+    """Get preview metadata (title, description, image) for a URL"""
+    data = request.get_json()
+    url = data.get('url')
+
+    if not url:
+        return jsonify({'error': 'URL is required'}), 400
+
+    try:
+        headers = {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+            'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+        }
+
+        # Check if it's a PDF or other downloadable file
+        is_pdf = url.lower().endswith('.pdf')
+        is_downloadable = any(url.lower().endswith(ext) for ext in ['.pdf', '.doc', '.docx', '.xls', '.xlsx', '.ppt', '.pptx', '.zip', '.rar'])
+
+        if is_downloadable:
+            # For downloadable files, try HEAD request to get content info
+            response = requests.head(url, allow_redirects=True, timeout=REQUEST_TIMEOUT, headers=headers)
+            if response.status_code >= 400:
+                response = requests.get(url, allow_redirects=True, timeout=REQUEST_TIMEOUT, headers=headers, stream=True)
+
+            content_type = response.headers.get('content-type', '').lower()
+            content_length = response.headers.get('content-length', 'Unknown')
+
+            # Format file size
+            file_size = 'Unknown'
+            if content_length.isdigit():
+                size_bytes = int(content_length)
+                if size_bytes < 1024:
+                    file_size = f"{size_bytes} bytes"
+                elif size_bytes < 1024 * 1024:
+                    file_size = f"{size_bytes / 1024:.1f} KB"
+                else:
+                    file_size = f"{size_bytes / (1024 * 1024):.1f} MB"
+
+            # Get filename from URL
+            filename = url.split('/')[-1]
+
+            # Determine file type icon
+            file_ext = filename.split('.')[-1].upper() if '.' in filename else 'FILE'
+
+            return jsonify({
+                'success': True,
+                'title': filename,
+                'description': f'{file_ext} file • {file_size}',
+                'image': None,
+                'url': url,
+                'is_file': True,
+                'file_type': file_ext,
+                'file_size': file_size,
+                'content_type': content_type,
+                'status_code': response.status_code,
+                'accessible': response.status_code < 400
+            })
+
+        # For regular web pages, fetch and parse HTML
+        response = requests.get(url, allow_redirects=True, timeout=REQUEST_TIMEOUT, headers=headers)
+
+        if response.status_code >= 400:
+            return jsonify({
+                'success': False,
+                'error': f'HTTP {response.status_code}',
+                'status_code': response.status_code,
+                'accessible': False
+            })
+
+        # Parse HTML content
+        soup = BeautifulSoup(response.text, 'html.parser')
+
+        # Extract metadata
+        # Try Open Graph tags first
+        title = None
+        description = None
+        image = None
+
+        # Title priority: og:title > twitter:title > title tag
+        og_title = soup.find('meta', property='og:title')
+        twitter_title = soup.find('meta', attrs={'name': 'twitter:title'})
+        title_tag = soup.find('title')
+
+        if og_title and og_title.get('content'):
+            title = og_title['content']
+        elif twitter_title and twitter_title.get('content'):
+            title = twitter_title['content']
+        elif title_tag:
+            title = title_tag.get_text().strip()
+        else:
+            # Fallback to URL domain
+            parsed_url = urlparse(url)
+            title = parsed_url.netloc
+
+        # Description priority: og:description > twitter:description > meta description
+        og_desc = soup.find('meta', property='og:description')
+        twitter_desc = soup.find('meta', attrs={'name': 'twitter:description'})
+        meta_desc = soup.find('meta', attrs={'name': 'description'})
+
+        if og_desc and og_desc.get('content'):
+            description = og_desc['content']
+        elif twitter_desc and twitter_desc.get('content'):
+            description = twitter_desc['content']
+        elif meta_desc and meta_desc.get('content'):
+            description = meta_desc['content']
+        else:
+            description = ''
+
+        # Image priority: og:image > twitter:image > first img src
+        og_image = soup.find('meta', property='og:image')
+        twitter_image = soup.find('meta', attrs={'name': 'twitter:image'})
+
+        if og_image and og_image.get('content'):
+            image = og_image['content']
+        elif twitter_image and twitter_image.get('content'):
+            image = twitter_image['content']
+        else:
+            # Try to find first meaningful image
+            first_img = soup.find('img', src=True)
+            if first_img:
+                image = first_img['src']
+
+        # Make image URL absolute if it's relative
+        if image and not image.startswith('http'):
+            image = urljoin(url, image)
+
+        # Limit description length
+        if description and len(description) > 200:
+            description = description[:197] + '...'
+
+        return jsonify({
+            'success': True,
+            'title': title,
+            'description': description,
+            'image': image,
+            'url': url,
+            'is_file': False,
+            'status_code': response.status_code,
+            'accessible': True
+        })
+
+    except requests.exceptions.Timeout:
+        return jsonify({
+            'success': False,
+            'error': 'Request timeout',
+            'status_code': 'TIMEOUT',
+            'accessible': False
+        })
+    except requests.exceptions.ConnectionError:
+        return jsonify({
+            'success': False,
+            'error': 'Connection error',
+            'status_code': 'CONNECTION_ERROR',
+            'accessible': False
+        })
+    except requests.exceptions.SSLError:
+        return jsonify({
+            'success': False,
+            'error': 'SSL error',
+            'status_code': 'SSL_ERROR',
+            'accessible': False
+        })
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': str(e),
+            'accessible': False
+        }), 500
+
+# --- PERSISTENT LOGS ENDPOINTS ---
+
+@app.route('/logs/list', methods=['GET'])
+def list_saved_logs():
+    """List all saved log files with metadata"""
+    try:
+        logs_dir = get_logs_directory()
+
+        if not os.path.exists(logs_dir):
+            return jsonify({'logs': [], 'reports': []})
+
+        log_files = []
+        report_files = []
+
+        for filename in os.listdir(logs_dir):
+            filepath = os.path.join(logs_dir, filename)
+            if not os.path.isfile(filepath):
+                continue
+
+            # Get file stats
+            stat_info = os.stat(filepath)
+            file_info = {
+                'filename': filename,
+                'size': stat_info.st_size,
+                'modified': datetime.fromtimestamp(stat_info.st_mtime).isoformat(),
+                'created': datetime.fromtimestamp(stat_info.st_ctime).isoformat()
+            }
+
+            # Parse filename to extract metadata
+            parts = filename.replace('.txt', '').split('_')
+            if len(parts) >= 3:
+                file_info['timestamp'] = f"{parts[0]}_{parts[1]}"
+                file_info['domain'] = '_'.join(parts[2:-1]) if len(parts) > 3 else parts[2]
+                file_info['session_id_short'] = parts[-1]
+
+            # Categorize as log or report
+            if 'report' in filename.lower() or filename.count('_') >= 4:
+                report_files.append(file_info)
+            else:
+                log_files.append(file_info)
+
+        # Sort by modified time (newest first)
+        log_files.sort(key=lambda x: x['modified'], reverse=True)
+        report_files.sort(key=lambda x: x['modified'], reverse=True)
+
+        return jsonify({
+            'logs': log_files,
+            'reports': report_files,
+            'total': len(log_files) + len(report_files)
+        })
+
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+@app.route('/logs/download/<filename>', methods=['GET'])
+def download_log(filename):
+    """Download a specific log or report file"""
+    try:
+        # Security: prevent path traversal
+        if '..' in filename or '/' in filename or '\\' in filename:
+            return jsonify({'error': 'Invalid filename'}), 400
+
+        logs_dir = get_logs_directory()
+        filepath = os.path.join(logs_dir, filename)
+
+        if not os.path.exists(filepath):
+            return jsonify({'error': 'File not found'}), 404
+
+        # Read and return file content
+        with open(filepath, 'r', encoding='utf-8') as f:
+            content = f.read()
+
+        return Response(
+            content,
+            mimetype='text/plain',
+            headers={
+                'Content-Disposition': f'attachment; filename={filename}',
+                'Content-Type': 'text/plain; charset=utf-8'
+            }
+        )
+
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+@app.route('/logs/view/<filename>', methods=['GET'])
+def view_log(filename):
+    """View a specific log or report file content as JSON"""
+    try:
+        # Security: prevent path traversal
+        if '..' in filename or '/' in filename or '\\' in filename:
+            return jsonify({'error': 'Invalid filename'}), 400
+
+        logs_dir = get_logs_directory()
+        filepath = os.path.join(logs_dir, filename)
+
+        if not os.path.exists(filepath):
+            return jsonify({'error': 'File not found'}), 404
+
+        # Read file content
+        with open(filepath, 'r', encoding='utf-8') as f:
+            content = f.read()
+
+        # Get file metadata
+        stat_info = os.stat(filepath)
+
+        return jsonify({
+            'filename': filename,
+            'content': content,
+            'size': stat_info.st_size,
+            'modified': datetime.fromtimestamp(stat_info.st_mtime).isoformat(),
+            'created': datetime.fromtimestamp(stat_info.st_ctime).isoformat()
+        })
+
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))

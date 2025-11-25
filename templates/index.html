@@ -41,6 +41,10 @@
             background-color: #ef4444;
         }
 
+        .status-stopped {
+            background-color: #f97316;
+        }
+
         @keyframes pulse {
 
             0%,
@@ -140,26 +144,183 @@
 
         .iframe-container {
             width: 100%;
-            height: px;
-            /* Keep the container height as 192px */
+            height: 192px;
             overflow: hidden;
             position: relative;
             border: 1px solid #e5e7eb;
             border-radius: 8px;
             background: #f3f4f6;
+            pointer-events: none;
         }
 
         .iframe-container iframe {
             width: 1440px;
-            /* Set to 1440px width */
             height: 900px;
-            /* Set to 900px height for 16:9 aspect ratio */
             transform: scale(0.2133);
-            /* Scale down to fit 192px height (192 / 900 = ~0.2133) */
             transform-origin: top left;
             border: none;
             overflow: hidden;
             display: block;
+            pointer-events: none;
+        }
+
+        .pdf-iframe {
+            width: 1440px;
+            height: 900px;
+            transform: scale(0.2133);
+            transform-origin: top left;
+            border: none;
+            overflow: hidden;
+            display: block;
+            pointer-events: none;
+        }
+
+        .iframe-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            cursor: not-allowed;
+        }
+
+        .tab-button {
+            padding: 12px 24px;
+            font-weight: 600;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.3s ease;
+        }
+
+        .tab-button.active {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        .tab-button:not(.active) {
+            background-color: #f3f4f6;
+            color: #6b7280;
+        }
+
+        .tab-button:not(.active):hover {
+            background-color: #e5e7eb;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .footer-summary-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .footer-summary-card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .footer-summary-card.updating {
+            animation: pulse-update 1s ease-in-out;
+        }
+
+        @keyframes pulse-update {
+
+            0%,
+            100% {
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            }
+
+            50% {
+                box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+                transform: translateY(-2px);
+            }
+        }
+
+        .footer-card-container {
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pdf-badge {
+            background-color: #ef4444;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-left: 8px;
+        }
+
+        /* Simple loading overlay */
+        .iframe-loading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(243, 244, 246, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 2;
+        }
+
+        .iframe-loading-spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid #e5e7eb;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 8px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Hide loading when iframe is ready */
+        .iframe-loaded .iframe-loading {
+            display: none;
+        }
+
+        /* Connection banner animations */
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
         }
     </style>
 </head>
@@ -170,7 +331,10 @@
         <div class="flex justify-between items-center mb-8">
             <div>
                 <h1 class="text-3xl font-bold text-gray-900">Website Testing Dashboard</h1>
-                <p class="text-gray-600 mt-1">Run and monitor tests for predefined websites</p>
+                <div id="sessionStatus" class="mt-2 text-sm text-gray-600 flex items-center gap-2" style="display: none;">
+                    <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                    <span id="sessionStatusText">Connected</span>
+                </div>
             </div>
             <div class="flex gap-3">
                 <button id="runAllTests" onclick="runAllTests()"
@@ -180,63 +344,124 @@
             </div>
         </div>
 
-        <!-- Summary Dashboard -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            <div class="summary-card">
-                <div class="summary-icon icon-total">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"></path>
-                    </svg>
+        <!-- Tabs -->
+        <div class="flex mb-8">
+            <button id="websiteTab" class="tab-button active" onclick="switchTab('website')">Website</button>
+            <button id="footerTab" class="tab-button" onclick="switchTab('footer')">Footer</button>
+        </div>
+
+        <!-- Website Tab Content -->
+        <div id="websiteTabContent" class="tab-content active">
+            <!-- Summary Dashboard -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="summary-card">
+                    <div class="summary-icon icon-total">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-sm font-medium text-gray-600 mb-1">Total Sites</h3>
+                    <p class="text-2xl font-bold text-gray-900" id="totalSites">0</p>
                 </div>
-                <h3 class="text-sm font-medium text-gray-600 mb-1">Total Sites</h3>
-                <p class="text-2xl font-bold text-gray-900" id="totalSites">0</p>
+                <div class="summary-card">
+                    <div class="summary-icon icon-passing">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-sm font-medium text-gray-600 mb-1">Passing</h3>
+                    <p class="text-2xl font-bold text-green-600" id="passingSites">0</p>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon icon-issues">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-sm font-medium text-gray-600 mb-1">Issues</h3>
+                    <p class="text-2xl font-bold text-red-600" id="issuesSites">0</p>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon icon-running">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-sm font-medium text-gray-600 mb-1">Running</h3>
+                    <p class="text-2xl font-bold text-yellow-600" id="runningSites">0</p>
+                </div>
             </div>
-            <div class="summary-card">
-                <div class="summary-icon icon-passing">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                    </svg>
-                </div>
-                <h3 class="text-sm font-medium text-gray-600 mb-1">Passing</h3>
-                <p class="text-2xl font-bold text-green-600" id="passingSites">0</p>
+
+            <!-- Website Cards Grid -->
+            <div id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+
+            <!-- Test Results Section -->
+            <div id="testResultsSection" class="mt-8 hidden">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Test Results</h2>
+                <div id="testResultsList" class="space-y-4"></div>
             </div>
-            <div class="summary-card">
-                <div class="summary-icon icon-issues">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z">
-                        </path>
-                    </svg>
-                </div>
-                <h3 class="text-sm font-medium text-gray-600 mb-1">Issues</h3>
-                <p class="text-2xl font-bold text-red-600" id="issuesSites">0</p>
-            </div>
-            <div class="summary-card">
-                <div class="summary-icon icon-running">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                </div>
-                <h3 class="text-sm font-medium text-gray-600 mb-1">Running</h3>
-                <p class="text-2xl font-bold text-yellow-600" id="runningSites">0</p>
+
+            <!-- Global Status -->
+            <div id="globalStatus" class="mt-8 bg-white rounded-xl p-6 shadow-sm hidden">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Testing Status</h3>
+                <div id="statusList" class="space-y-2"></div>
             </div>
         </div>
 
-        <!-- Website Cards Grid -->
-        <div id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+        <!-- Footer Tab Content -->
+        <div id="footerTabContent" class="tab-content">
+            <!-- Footer Summary Dashboard -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="footer-summary-card">
+                    <div class="summary-icon icon-total">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-sm font-medium text-gray-600 mb-1">Total Links</h3>
+                    <p class="text-2xl font-bold text-gray-900" id="totalFooterLinks">0</p>
+                </div>
+                <div class="footer-summary-card">
+                    <div class="summary-icon icon-passing">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-sm font-medium text-gray-600 mb-1">Accessible</h3>
+                    <p class="text-2xl font-bold text-green-600" id="accessibleFooterLinks">0</p>
+                </div>
+                <div class="footer-summary-card">
+                    <div class="summary-icon icon-issues">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-sm font-medium text-gray-600 mb-1">Issues</h3>
+                    <p class="text-2xl font-bold text-red-600" id="issuesFooterLinks">0</p>
+                </div>
+                <div class="footer-summary-card">
+                    <div class="summary-icon icon-running">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-sm font-medium text-gray-600 mb-1">Loading</h3>
+                    <p class="text-2xl font-bold text-yellow-600" id="checkingFooterLinks">0</p>
+                </div>
+            </div>
 
-        <!-- Test Results Section -->
-        <div id="testResultsSection" class="mt-8 hidden">
-            <h2 class="text-2xl font-bold text-gray-900 mb-6">Test Results</h2>
-            <div id="testResultsList" class="space-y-4"></div>
-        </div>
-
-        <!-- Global Status -->
-        <div id="globalStatus" class="mt-8 bg-white rounded-xl p-6 shadow-sm hidden">
-            <h3 class="text-lg font-semibold text-gray-900 mb-4">Testing Status</h3>
-            <div id="statusList" class="space-y-2"></div>
+            <!-- Footer Links Cards Grid -->
+            <div id="footerCardsContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
         </div>
     </div>
 
@@ -255,27 +480,857 @@
             { name: 'Alternative Technology', url: 'https://alternative.com.np/' }
         ];
 
+        // Footer links with proper names
+        const footerLinks = [
+            { name: "Beyond Dreams 2022", url: "https://beyonddreams.virtualrugexhibition.com/" },
+            { name: "Beyond Dreams 2021", url: "https://beyonddreams.explorug.online/2/" },
+            { name: "Beyond Dreams 2020", url: "https://beyonddreams.explorug.online/1/" },
+            { name: "Custom Rugs", url: "https://internal.explorug.online/assets/at-website/pdfs/Custom-Rugs.pdf" },
+            { name: "Company Profile", url: "https://internal.explorug.online/assets/at-website/pdfs/Alternative-Technology-Profile.pdf" },
+            { name: "Galaincha Brochure", url: "https://internal.explorug.online/assets/at-website/pdfs/Galaincha-Brochure-2022.pdf" },
+            { name: "exploRUG Brochure", url: "https://internal.explorug.online/assets/at-website/pdfs/exploRUG-Brochure-2022.pdf" },
+            { name: "Nepal Tourism Year 2011", url: "https://internal.explorug.online/assets/at-website/pdfs/Nepal-Tourism-Year-2011.pdf" },
+            { name: "World Cup 2014", url: "https://internal.explorug.online/assets/at-website/pdfs/World-Cup-2014.pdf" },
+            { name: "World Cup 2010", url: "https://internal.explorug.online/assets/at-website/pdfs/World-Cup-2010.pdf" },
+            { name: "Virtual Carpet 2013", url: "https://internal.explorug.online/assets/at-website/pdfs/Virtual-Carpet-2013.pdf" },
+            { name: "Virtual Carpet 2010", url: "https://internal.explorug.online/assets/at-website/pdfs/Virtual-Carpet-2010.pdf" },
+            { name: "Photorealistic Rendering", url: "http://alternative.com.np/#/Photorealistic-Rendering" },
+            { name: "Instant View in Room Sets", url: "https://alternative.com.np/#/Instant-Room" },
+            { name: "Material Estimation", url: "https://alternative.com.np/#/Material-Estimation" },
+            { name: "Augmented Rug Projection", url: "https://alternative.com.np/#/Augmented-Sampling" },
+            { name: "Art to graph", url: "https://galaincha.com.np/art-to-graph" },
+            { name: "Visualization", url: "https://galaincha.com.np/visualize.php" },
+            { name: "Color Combinations", url: "https://galaincha.com.np/color-combination" },
+            { name: "Virtual Sampling", url: "https://explorug.com/matchmycolors/" },
+            { name: "Galaincha Trial and Training", url: "https://galaincha.com.np/try-galaincha" },
+            { name: "Try exploRug", url: "https://brand.explorug.com/" },
+            { name: "Careers", url: "https://alternative.com.np/#/career" }
+        ];
+
         let websiteConfigs = [];
+        let footerLinkConfigs = [];
         let nextId = 1;
         let testQueue = [];
         let isTestRunning = false;
         let activeTestCount = 0;
         let maxConcurrentTests = 2;
+        let currentActiveTab = 'website';
+        let activeSessions = {}; // Track active sessions by config ID
+        let sessionCheckInterval = null;
 
-        window.addEventListener('beforeunload', function (e) {
-            if (isTestRunning || testQueue.length > 0 || activeTestCount > 0) {
-                const message = 'Tests are currently running. Refreshing will stop all active tests. Are you sure you want to leave?';
-                e.preventDefault();
-                e.returnValue = message;
-                return message;
+        // Tab switching function
+        function switchTab(tabName) {
+            currentActiveTab = tabName;
+
+            // Update tab buttons
+            document.getElementById('websiteTab').classList.toggle('active', tabName === 'website');
+            document.getElementById('footerTab').classList.toggle('active', tabName === 'footer');
+
+            // Update tab content
+            document.getElementById('websiteTabContent').classList.toggle('active', tabName === 'website');
+            document.getElementById('footerTabContent').classList.toggle('active', tabName === 'footer');
+
+            // Update Run All Tests button text based on active tab
+            const runAllButton = document.getElementById('runAllTests');
+
+            if (tabName === 'footer') {
+                runAllButton.style.display = 'none';
+
+                // Only render if footer cards container is empty
+                const footerCardsContainer = document.getElementById('footerCardsContainer');
+                if (footerCardsContainer.children.length === 0) {
+                    renderAllFooterCards();
+                } else {
+                    updateFooterSummaryStats();
+                }
+
+            } else {
+                runAllButton.style.display = 'block';
+                runAllButton.textContent = 'Run All Tests';
             }
-        });
 
-        // Initialize static websites on page load
-        window.onload = function () {
-            loadConfiguration();
+            // Reset to top on tab switch for better UX
+            window.scrollTo(0, 0);
+        }
+
+        // Initialize footer link configurations
+        function initializeFooterLinkConfigs() {
+            footerLinkConfigs = footerLinks.map((linkObj, index) => {
+                return {
+                    id: nextId++,
+                    url: linkObj.url,
+                    name: linkObj.name,
+                    status: 'loading',
+                    lastChecked: null,
+                    issues: [],
+                    isPdf: linkObj.url.toLowerCase().endsWith('.pdf'),
+                    iframeLoaded: false,
+                    iframeError: false,
+                    viewerAttempt: 0,
+                    backendValidated: false,
+                    backendStatus: null,
+                    backendAccessible: false
+                };
+            });
+        }
+
+        // Update footer summary statistics
+        function updateFooterSummaryStats() {
+            const totalLinks = footerLinkConfigs.length;
+            const accessibleLinks = footerLinkConfigs.filter(c => c.status === 'success').length;
+            const issuesLinks = footerLinkConfigs.filter(c => c.status === 'error').length;
+            const loadingLinks = footerLinkConfigs.filter(c => c.status === 'loading').length;
+
+            document.getElementById('totalFooterLinks').textContent = totalLinks;
+            document.getElementById('accessibleFooterLinks').textContent = accessibleLinks;
+            document.getElementById('issuesFooterLinks').textContent = issuesLinks;
+            document.getElementById('checkingFooterLinks').textContent = loadingLinks;
+
+            // Add pulse animation to cards that changed
+            const cards = document.querySelectorAll('.footer-summary-card');
+            cards.forEach(card => {
+                card.classList.add('updating');
+                setTimeout(() => card.classList.remove('updating'), 1000);
+            });
+        }
+
+        // Perform backend validation for a footer link
+        async function performBackendValidation(id) {
+            const config = footerLinkConfigs.find(c => c.id === id);
+            if (!config) return;
+
+            try {
+                const response = await fetch('/check-footer-link', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: config.url })
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    config.backendValidated = true;
+                    config.backendStatus = result.status_code;
+                    config.backendAccessible = result.accessible;
+                    config.lastChecked = new Date().toISOString();
+
+                    if (result.accessible) {
+                        config.status = 'success';
+                        config.issues = config.isPdf ? [{
+                            type: 'Preview Note',
+                            description: 'PDF is accessible but preview may be blocked. The file can be downloaded directly.'
+                        }] : [{
+                            type: 'Preview Note',
+                            description: 'Link is accessible but preview is blocked by the website\'s security policy.'
+                        }];
+                    } else {
+                        config.status = 'error';
+                        config.issues = [{
+                            type: 'Accessibility Error',
+                            description: `HTTP ${result.status_code}: ${result.error || 'Link is not accessible'}`
+                        }];
+                    }
+                } else {
+                    config.status = 'error';
+                    config.issues = [{
+                        type: 'Validation Error',
+                        description: result.error || 'Unknown error during validation'
+                    }];
+                }
+            } catch (error) {
+                config.status = 'error';
+                config.issues = [{
+                    type: 'Network Error',
+                    description: `Failed to validate: ${error.message}`
+                }];
+            }
+
+            updateFooterLinkStatusIndicator(id, config.status);
+            updateFooterSummaryStats();
+        }
+
+        // Handle iframe load event
+        function handleIframeLoad(id) {
+            const config = footerLinkConfigs.find(c => c.id === id);
+            if (config) {
+                config.iframeLoaded = true;
+                config.iframeError = false;
+
+                // Clear any pending timeout
+                if (config.loadTimeout) {
+                    clearTimeout(config.loadTimeout);
+                    config.loadTimeout = null;
+                }
+
+                // If we haven't done backend validation yet, do it now
+                if (!config.backendValidated) {
+                    performBackendValidation(id);
+                } else {
+                    // We already have backend validation, just update status
+                    config.status = config.backendAccessible ? 'success' : 'error';
+                    updateFooterLinkStatusIndicator(id, config.status);
+                    updateFooterSummaryStats();
+                }
+
+                console.log(`Iframe loaded successfully for ${config.name}`);
+            }
+        }
+
+        // Handle iframe error event
+        function handleIframeError(id) {
+            const config = footerLinkConfigs.find(c => c.id === id);
+            if (config) {
+                config.iframeLoaded = false;
+                config.iframeError = true;
+
+                // Clear any pending timeout
+                if (config.loadTimeout) {
+                    clearTimeout(config.loadTimeout);
+                    config.loadTimeout = null;
+                }
+
+                // For PDFs, try alternative viewers (MAX 2 attempts)
+                if (config.isPdf) {
+                    if (!config.viewerAttempt) {
+                        config.viewerAttempt = 1;
+                    } else {
+                        config.viewerAttempt++;
+                    }
+
+                    console.log(`PDF iframe failed to load for ${config.name}, attempt ${config.viewerAttempt}`);
+
+                    // Prevent infinite reload loop - stop after 2 attempts
+                    if (config.viewerAttempt > 2) {
+                        console.error(`PDF preview retry limit reached for ${config.name}`);
+                        showPdfPreviewError(id);
+                        performBackendValidation(id);
+                        return;
+                    }
+
+                    const iframe = document.querySelector(`#footer-card-${config.id} iframe`);
+                    if (iframe) {
+                        if (config.viewerAttempt === 1) {
+                            // First retry: Try Google Docs viewer again with different parameters
+                            setTimeout(() => {
+                                const timestamp = new Date().getTime();
+                                iframe.src = `https://docs.google.com/viewer?url=${encodeURIComponent(config.url)}&embedded=true&t=${timestamp}`;
+                            }, 1000);
+                        } else if (config.viewerAttempt === 2) {
+                            // Second retry: Try Mozilla PDF.js viewer
+                            setTimeout(() => {
+                                iframe.src = `https://mozilla.github.io/pdf.js/web/viewer.html?file=${encodeURIComponent(config.url)}`;
+                            }, 1000);
+                        }
+                    }
+                } else {
+                    // For non-PDFs, only try backend validation once
+                    if (!config.backendValidated) {
+                        performBackendValidation(id);
+                        console.error(`Iframe error for ${config.name}, performing backend validation`);
+                    } else {
+                        console.log(`Iframe error for ${config.name}, but already validated`);
+                    }
+                }
+            }
+        }
+
+        // Show PDF preview error
+        function showPdfPreviewError(id) {
+            const config = footerLinkConfigs.find(c => c.id === id);
+            if (!config) return;
+
+            const iframeContainer = document.querySelector(`#footer-card-${config.id} .iframe-container`);
+            if (iframeContainer) {
+                iframeContainer.innerHTML = `
+                    <div class="flex flex-col items-center justify-center h-full bg-gray-100 rounded-lg p-6">
+                        <svg class="w-16 h-16 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                        <p class="text-gray-600 font-medium mb-2">PDF Preview Unavailable</p>
+                        <p class="text-gray-500 text-sm text-center mb-4">The preview could not be loaded, but you can still access the file directly.</p>
+                        <a href="${config.url}" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors text-sm">
+                            Open PDF in New Tab
+                        </a>
+                    </div>
+                `;
+            }
+        }
+
+        // Generate footer card HTML - SIMPLIFIED VERSION
+        function generateFooterCardHTML(config) {
+            let iframeHtml = '';
+            if (config.isPdf) {
+                // Add timestamp to prevent caching issues
+                const timestamp = new Date().getTime();
+                iframeHtml = `
+                    <div class="iframe-container iframe-loaded">
+                        <iframe src="https://docs.google.com/gview?url=${encodeURIComponent(config.url)}&embedded=true&t=${timestamp}"
+                                class="pdf-iframe"
+                                scrolling="no"
+                                loading="eager"
+                                onload="handleIframeLoad(${config.id})"
+                                onerror="handleIframeError(${config.id})">
+                        </iframe>
+                        <div class="iframe-overlay"></div>
+                    </div>
+                `;
+            } else {
+                iframeHtml = `
+                    <div class="iframe-container iframe-loaded">
+                        <iframe src="${config.url}"
+                                width="1440"
+                                height="900"
+                                scrolling="no"
+                                sandbox="allow-same-origin allow-scripts"
+                                loading="lazy"
+                                onload="handleIframeLoad(${config.id})"
+                                onerror="handleIframeError(${config.id})">
+                        </iframe>
+                        <div class="iframe-overlay"></div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-gray-900 flex items-center">
+                            ${config.name}
+                            ${config.isPdf ? '<span class="pdf-badge">PDF</span>' : ''}
+                        </h3>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <p class="text-sm text-gray-600 break-all">${config.url}</p>
+                </div>
+                ${iframeHtml}
+                <div class="mb-4 mt-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-gray-600 font-medium text-sm">Status:</span>
+                        <div class="flex items-center">
+                            <span class="status-indicator status-${config.status}"></span>
+                            <span class="text-gray-700 capitalize font-medium text-sm">${config.status}</span>
+                        </div>
+                    </div>
+                    ${config.lastChecked ? `
+                        <div class="text-xs text-gray-500 mt-1">
+                            Last checked: ${new Date(config.lastChecked).toLocaleString()}
+                        </div>
+                    ` : ''}
+                </div>
+                <div class="flex gap-2 mb-4">
+                    <button onclick="forceCheckFooterLink(${config.id})" 
+                            class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors text-sm">
+                        Force Check
+                    </button>
+                </div>
+                ${config.status === 'success' ? `
+                    <div class="border-t border-gray-200 pt-4 mt-auto footer-card-bottom-section">
+                        <div class="flex items-center text-green-600 mb-2">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="font-medium text-sm">Link is accessible</span>
+                        </div>
+                        ${config.backendValidated ? `
+                            <div class="text-xs text-gray-600 mt-1 pl-6">
+                                <div>HTTP Status: <span class="font-semibold">${config.backendStatus}</span></div>
+                                ${config.isPdf ? '<div class="text-blue-600 font-medium mt-1">✓ PDF file detected and accessible</div>' : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+                ` : config.status === 'error' ? `
+                    <div class="border-t border-gray-200 pt-4 mt-auto footer-card-bottom-section">
+                        <div class="flex items-start text-red-600 mb-2">
+                            <svg class="w-4 h-4 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                            </svg>
+                            <div class="flex-1">
+                                <span class="font-medium text-sm">Link has issues</span>
+                                ${config.issues && config.issues.length > 0 ? `
+                                    <div class="mt-2 space-y-1">
+                                        ${config.issues.map(issue => `
+                                            <div class="bg-red-50 border border-red-200 rounded p-2 text-xs">
+                                                <div class="font-semibold text-red-800">${issue.type}</div>
+                                                <div class="text-red-700 mt-1">${issue.description}</div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                ` : ''}
+                                ${config.backendValidated && !config.backendAccessible ? `
+                                    <div class="text-xs text-gray-600 mt-2">
+                                        <div>HTTP Status: <span class="font-semibold text-red-600">${config.backendStatus}</span></div>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                ` : config.status === 'loading' ? `
+                    <div class="border-t border-gray-200 pt-4 mt-auto footer-card-bottom-section">
+                        <div class="flex items-center text-yellow-600">
+                            <div class="animate-spin rounded-full h-4 w-4 border-2 border-yellow-600 border-t-transparent mr-2"></div>
+                            <span class="font-medium text-sm">Checking accessibility${config.isPdf ? ' (PDF may take longer)' : ''}...</span>
+                        </div>
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        // Render footer link card
+        function renderFooterLinkCard(config) {
+            const footerCardsContainer = document.getElementById('footerCardsContainer');
+            const cardElement = document.createElement('div');
+            cardElement.className = 'bg-white rounded-xl shadow-sm border border-gray-200 p-6 card-hover footer-card-container';
+            cardElement.id = `footer-card-${config.id}`;
+            cardElement.innerHTML = generateFooterCardHTML(config);
+            footerCardsContainer.appendChild(cardElement);
+
+            // Set up timeout for iframe loading AND perform immediate backend validation
+            const timeoutDuration = config.isPdf ? 45000 : 15000; // Increased timeout for PDFs
+
+            // Perform backend validation immediately
+            performBackendValidation(config.id);
+
+            config.loadTimeout = setTimeout(() => {
+                if (config.status === 'loading' && !config.backendValidated) {
+                    console.log(`Backend validation timeout for ${config.name} - marking as error`);
+                    config.status = 'error';
+                    config.issues = [{
+                        type: 'Timeout Error',
+                        description: config.isPdf ?
+                            'PDF validation timed out. Click "Force Check" to retry.' :
+                            'Link validation timed out. Click "Force Check" to retry.'
+                    }];
+                    updateFooterLinkStatusIndicator(config.id, 'error');
+                    updateFooterSummaryStats();
+                }
+            }, timeoutDuration);
+        }
+
+        // Update footer link status indicator only (without full re-render)
+        function updateFooterLinkStatusIndicator(id, status) {
+            const config = footerLinkConfigs.find(c => c.id === id);
+            if (config) {
+                config.status = status;
+                const cardElement = document.getElementById(`footer-card-${id}`);
+                if (cardElement) {
+                    // Update status indicator in status section
+                    const statusIndicator = cardElement.querySelector('.status-indicator');
+                    const statusText = cardElement.querySelector('.status-indicator + span');
+                    if (statusIndicator && statusText) {
+                        statusIndicator.className = `status-indicator status-${status}`;
+                        statusText.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+                    }
+
+                    // Update ONLY the bottom section (not the iframe) to prevent reload
+                    updateFooterCardBottomSection(id, config);
+                }
+            }
+        }
+
+        // Update only the bottom section of a footer card
+        function updateFooterCardBottomSection(id, config) {
+            const cardElement = document.getElementById(`footer-card-${id}`);
+            if (!cardElement) return;
+
+            let bottomSection = cardElement.querySelector('.footer-card-bottom-section');
+
+            let bottomHTML = '';
+            if (config.status === 'success') {
+                bottomHTML = `
+                    <div class="flex items-center text-green-600 mb-2">
+                        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="font-medium text-sm">Link is accessible</span>
+                    </div>
+                    ${config.backendValidated ? `
+                        <div class="text-xs text-gray-600 mt-1 pl-6">
+                            <div>HTTP Status: <span class="font-semibold">${config.backendStatus}</span></div>
+                            ${config.isPdf ? '<div class="text-blue-600 font-medium mt-1">✓ PDF file detected and accessible</div>' : ''}
+                        </div>
+                    ` : ''}
+                `;
+            } else if (config.status === 'error') {
+                bottomHTML = `
+                    <div class="flex items-start text-red-600 mb-2">
+                        <svg class="w-4 h-4 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                        </svg>
+                        <div class="flex-1">
+                            <span class="font-medium text-sm">Link has issues</span>
+                            ${config.issues && config.issues.length > 0 ? `
+                                <div class="mt-2 space-y-1">
+                                    ${config.issues.map(issue => `
+                                        <div class="bg-red-50 border border-red-200 rounded p-2 text-xs">
+                                            <div class="font-semibold text-red-800">${issue.type}</div>
+                                            <div class="text-red-700 mt-1">${issue.description}</div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                            ${config.backendValidated && !config.backendAccessible ? `
+                                <div class="text-xs text-gray-600 mt-2">
+                                    <div>HTTP Status: <span class="font-semibold text-red-600">${config.backendStatus}</span></div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            } else if (config.status === 'loading') {
+                bottomHTML = `
+                    <div class="flex items-center text-yellow-600">
+                        <div class="animate-spin rounded-full h-4 w-4 border-2 border-yellow-600 border-t-transparent mr-2"></div>
+                        <span class="font-medium text-sm">Checking accessibility${config.isPdf ? ' (PDF may take longer)' : ''}...</span>
+                    </div>
+                `;
+            }
+
+            if (bottomSection) {
+                bottomSection.innerHTML = bottomHTML;
+            } else {
+                const newBottomSection = document.createElement('div');
+                newBottomSection.className = 'border-t border-gray-200 pt-4 mt-auto footer-card-bottom-section';
+                newBottomSection.innerHTML = bottomHTML;
+                cardElement.appendChild(newBottomSection);
+            }
+        }
+
+        // Render all footer cards
+        function renderAllFooterCards() {
+            const footerCardsContainer = document.getElementById('footerCardsContainer');
+            footerCardsContainer.innerHTML = '';
+            footerLinkConfigs.forEach(config => renderFooterLinkCard(config));
+            updateFooterSummaryStats();
+        }
+
+        // Force check footer link function
+        function forceCheckFooterLink(id) {
+            const config = footerLinkConfigs.find(c => c.id === id);
+            if (config) {
+                // Reset validation status but keep iframe loaded
+                config.status = 'loading';
+                config.backendValidated = false;
+                // Don't reset iframeLoaded - keep the iframe as is
+                config.viewerAttempt = 0;
+
+                // Update status indicator without touching the iframe
+                updateFooterLinkStatusIndicator(id, 'loading');
+
+                // Perform backend validation WITHOUT reloading iframe
+                // The iframe stays intact, only the validation status updates
+                performBackendValidation(id);
+            }
+        }
+
+        // Check all footer links function
+        function checkAllFooterLinks() {
+            footerLinkConfigs.forEach(config => {
+                forceCheckFooterLink(config.id);
+            });
+        }
+
+        // Updated runAllTests function to handle both tabs
+        function runAllTests() {
+            if (currentActiveTab === 'footer') {
+                checkAllFooterLinks();
+            } else {
+                runAllWebsiteTests();
+            }
+        }
+
+        // SESSION MANAGEMENT FUNCTIONS
+
+        // Save session ID to localStorage
+        function saveSessionToStorage(configId, sessionId, testName) {
+            try {
+                const sessions = JSON.parse(localStorage.getItem('testingSessions') || '{}');
+                sessions[configId] = {
+                    sessionId: sessionId,
+                    testName: testName,
+                    timestamp: new Date().toISOString()
+                };
+                localStorage.setItem('testingSessions', JSON.stringify(sessions));
+                activeSessions[configId] = sessionId;
+            } catch (e) {
+                console.error('Failed to save session:', e);
+            }
+        }
+
+        // Remove session from localStorage
+        function removeSessionFromStorage(configId) {
+            try {
+                const sessions = JSON.parse(localStorage.getItem('testingSessions') || '{}');
+                delete sessions[configId];
+                localStorage.setItem('testingSessions', JSON.stringify(sessions));
+                delete activeSessions[configId];
+            } catch (e) {
+                console.error('Failed to remove session:', e);
+            }
+        }
+
+        // Load all sessions from localStorage
+        function loadSessionsFromStorage() {
+            try {
+                const sessions = JSON.parse(localStorage.getItem('testingSessions') || '{}');
+                return sessions;
+            } catch (e) {
+                console.error('Failed to load sessions:', e);
+                return {};
+            }
+        }
+
+        // Check session status from backend
+        async function checkSessionStatus(sessionId) {
+            try {
+                const response = await fetch(`/session/${sessionId}`);
+                if (response.ok) {
+                    return await response.json();
+                }
+                return null;
+            } catch (e) {
+                console.error('Failed to check session:', e);
+                return null;
+            }
+        }
+
+        // Reconnect to active sessions
+        async function reconnectToActiveSessions() {
+            const sessions = loadSessionsFromStorage();
+            const sessionKeys = Object.keys(sessions);
+
+            if (sessionKeys.length === 0) {
+                return;
+            }
+
+            showConnectionStatusBanner(`Checking ${sessionKeys.length} active session(s)...`, 'info');
+
+            let activeCount = 0;
+            let completedCount = 0;
+
+            for (const configId of sessionKeys) {
+                const sessionData = sessions[configId];
+                const status = await checkSessionStatus(sessionData.sessionId);
+
+                if (status) {
+                    const config = websiteConfigs.find(c => c.id === parseInt(configId));
+
+                    if (status.status === 'running' || status.status === 'initializing') {
+                        // Session is still active, reconnect
+                        activeCount++;
+                        if (config) {
+                            activeSessions[configId] = sessionData.sessionId;
+                            config.status = 'running';
+                            config.sessionId = sessionData.sessionId;
+
+                            // Start listening for updates
+                            listenToSessionProgress(configId, sessionData.sessionId);
+                        }
+                    } else if (status.status === 'completed') {
+                        // Session completed, update config
+                        completedCount++;
+                        if (config) {
+                            config.status = 'success';
+                            config.report = status.report;
+                            config.lastTested = status.completed_at;
+                            config.issues = status.issues || [];
+                        }
+                        removeSessionFromStorage(configId);
+                    } else if (status.status === 'error') {
+                        // Session had error
+                        if (config) {
+                            config.status = 'error';
+                            config.report = `Error: ${status.error}`;
+                            config.issues = [{ type: 'System Error', description: status.error }];
+                        }
+                        removeSessionFromStorage(configId);
+                    } else if (status.status === 'stopped') {
+                        // Session was stopped
+                        if (config) {
+                            config.status = 'stopped';
+                            config.report = 'Test stopped by user';
+                            config.issues = [{ type: 'Test Stopped', description: 'Test was manually stopped' }];
+                            config.lastTested = status.completed_at;
+                        }
+                        removeSessionFromStorage(configId);
+                    }
+                } else {
+                    // Session not found on backend, clean up
+                    removeSessionFromStorage(configId);
+                }
+            }
+
+            // Update UI
+            renderAllCards();
             updateSummaryStats();
             updateGlobalStatus();
+            updateTestResultsSection();
+            updateSessionStatusIndicator();
+
+            // Show status banner
+            if (activeCount > 0) {
+                showConnectionStatusBanner(`Reconnected to ${activeCount} active test(s)`, 'success');
+                setTimeout(hideConnectionStatusBanner, 5000);
+            } else if (completedCount > 0) {
+                showConnectionStatusBanner(`${completedCount} test(s) completed while you were away`, 'success');
+                setTimeout(hideConnectionStatusBanner, 5000);
+            } else {
+                hideConnectionStatusBanner();
+            }
+        }
+
+        // Listen to session progress via Server-Sent Events
+        function listenToSessionProgress(configId, sessionId) {
+            const eventSource = new EventSource(`/stream-progress/${sessionId}`);
+
+            eventSource.onmessage = function(event) {
+                try {
+                    const data = JSON.parse(event.data);
+
+                    if (data.complete) {
+                        eventSource.close();
+                        return;
+                    }
+
+                    const config = websiteConfigs.find(c => c.id === parseInt(configId));
+                    if (!config) return;
+
+                    // Update config with session data
+                    config.status = data.status === 'completed' ? 'success' :
+                                  data.status === 'error' ? 'error' :
+                                  data.status === 'stopped' ? 'stopped' : 'running';
+
+                    if (data.status === 'completed') {
+                        config.report = data.report;
+                        config.issues = data.issues || [];
+                        config.lastTested = data.completed_at;
+                        removeSessionFromStorage(configId);
+                        updateSessionStatusIndicator();
+                        eventSource.close();
+                    } else if (data.status === 'error') {
+                        config.report = `Error: ${data.error}`;
+                        config.issues = [{ type: 'System Error', description: data.error }];
+                        removeSessionFromStorage(configId);
+                        updateSessionStatusIndicator();
+                        eventSource.close();
+                    } else if (data.status === 'stopped') {
+                        config.report = 'Test stopped by user';
+                        config.issues = [{ type: 'Test Stopped', description: 'Test was manually stopped' }];
+                        config.lastTested = data.completed_at;
+                        removeSessionFromStorage(configId);
+                        updateSessionStatusIndicator();
+                        eventSource.close();
+                    }
+
+                    // Update progress
+                    updateProgress(configId, data.progress, data.logs[data.logs.length - 1] || 'Processing...');
+
+                    // Update UI
+                    renderAllCards();
+                    updateSummaryStats();
+                    updateGlobalStatus();
+                    updateTestResultsSection();
+
+                } catch (e) {
+                    console.error('Failed to parse SSE data:', e);
+                }
+            };
+
+            eventSource.onerror = function(error) {
+                console.error('SSE connection error:', error);
+                eventSource.close();
+                // Will retry on next check
+            };
+        }
+
+        // Show connection status banner
+        function showConnectionStatusBanner(message, type = 'info') {
+            let banner = document.getElementById('connection-status-banner');
+
+            if (!banner) {
+                banner = document.createElement('div');
+                banner.id = 'connection-status-banner';
+                banner.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    padding: 12px 24px;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                    z-index: 1000;
+                    font-weight: 600;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    animation: slideIn 0.3s ease-out;
+                `;
+                document.body.appendChild(banner);
+            }
+
+            // Style based on type
+            if (type === 'success') {
+                banner.style.background = '#10b981';
+                banner.style.color = 'white';
+                banner.innerHTML = `
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>${message}</span>
+                `;
+            } else if (type === 'error') {
+                banner.style.background = '#ef4444';
+                banner.style.color = 'white';
+                banner.innerHTML = `
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>${message}</span>
+                `;
+            } else {
+                banner.style.background = '#3b82f6';
+                banner.style.color = 'white';
+                banner.innerHTML = `
+                    <div class="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></div>
+                    <span>${message}</span>
+                `;
+            }
+        }
+
+        // Hide connection status banner
+        function hideConnectionStatusBanner() {
+            const banner = document.getElementById('connection-status-banner');
+            if (banner) {
+                banner.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => banner.remove(), 300);
+            }
+        }
+
+        // Update session status indicator
+        function updateSessionStatusIndicator() {
+            const sessionStatus = document.getElementById('sessionStatus');
+            const sessionStatusText = document.getElementById('sessionStatusText');
+            const activeSessionCount = Object.keys(activeSessions).length;
+
+            if (activeSessionCount > 0) {
+                sessionStatus.style.display = 'flex';
+                sessionStatusText.textContent = `${activeSessionCount} active session${activeSessionCount > 1 ? 's' : ''}`;
+            } else {
+                sessionStatus.style.display = 'none';
+            }
+        }
+
+        // ... REST OF YOUR ORIGINAL JAVASCRIPT CODE FOR WEBSITE TESTING ...
+
+        // Initialize static websites on page load
+        window.onload = async function () {
+            loadConfiguration();
+            initializeFooterLinkConfigs();
+            updateSummaryStats();
+            updateGlobalStatus();
+            updateFooterSummaryStats();
+
+            // Check for active sessions and reconnect
+            await reconnectToActiveSessions();
         };
 
         function initializeWebsiteConfigs() {
@@ -487,6 +1542,7 @@
                     <p class="text-sm">Preview unavailable</p>
                 </div>
             </div>
+            <div class="iframe-overlay"></div>
             ${config.status === 'running' ? `
                 <div class="testing-overlay" id="preview-${config.id}">
                     <div class="text-center mb-3">
@@ -528,11 +1584,20 @@
             ` : ''}
         </div>
         <div class="flex gap-2 mb-4">
-            <button onclick="runSingleTest(${config.id})" 
-                    class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors text-sm ${config.status === 'running' ? 'opacity-50 cursor-not-allowed' : ''}"
-                    ${config.status === 'running' ? 'disabled' : ''}>
-                ${config.status === 'running' ? 'Processing' : 'Run Test'}
-            </button>
+            ${config.status === 'running' ? `
+                <button onclick="stopTest(${config.id})"
+                        class="flex-1 bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors text-sm flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" clip-rule="evenodd"></path>
+                    </svg>
+                    Stop Test
+                </button>
+            ` : `
+                <button onclick="runSingleTest(${config.id})"
+                        class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors text-sm">
+                    Run Test
+                </button>
+            `}
         </div>
         ${config.status === 'success' && (!config.issues || config.issues.length === 0) ? `
             <div class="border-t border-gray-200 pt-4 mt-auto">
@@ -557,6 +1622,7 @@
 
             cardsContainer.appendChild(cardElement);
         }
+
         function updateProgress(id, progress, message) {
             const progressBar = document.getElementById(`progress-bar-${id}`);
             const progressText = document.getElementById(`progress-text-${id}`);
@@ -644,6 +1710,86 @@
             processTestQueue();
         }
 
+        async function stopTest(id) {
+            const config = websiteConfigs.find(c => c.id === id);
+            if (!config) {
+                alert('Invalid configuration for this website.');
+                return;
+            }
+
+            if (config.status !== 'running') {
+                alert('This test is not running.');
+                return;
+            }
+
+            if (!config.sessionId) {
+                alert('No active session found for this test.');
+                return;
+            }
+
+            // Confirm with user
+            if (!confirm(`Are you sure you want to stop the test for ${config.name}?`)) {
+                return;
+            }
+
+            try {
+                // Show stopping feedback
+                updateProgress(id, config.progress || 0, 'Stopping test...');
+
+                // Call backend to stop session
+                const response = await fetch(`/stop-session/${config.sessionId}`, {
+                    method: 'POST'
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    // Update config
+                    config.status = 'stopped';
+                    config.report = 'Test stopped by user';
+                    config.issues = [{
+                        type: 'Test Stopped',
+                        description: 'Test was manually stopped by user',
+                        url: null
+                    }];
+                    config.lastTested = new Date().toISOString();
+
+                    // Clean up session
+                    removeSessionFromStorage(id);
+                    updateSessionStatusIndicator();
+
+                    // Remove from test queue if present
+                    const queueIndex = testQueue.indexOf(id);
+                    if (queueIndex > -1) {
+                        testQueue.splice(queueIndex, 1);
+                    }
+
+                    // Update active test count
+                    if (activeTestCount > 0) {
+                        activeTestCount--;
+                    }
+                    isTestRunning = activeTestCount > 0;
+
+                    // Update UI
+                    renderAllCards();
+                    updateSummaryStats();
+                    updateGlobalStatus();
+                    updateTestResultsSection();
+
+                    // Show notification
+                    showConnectionStatusBanner(`Test stopped: ${config.name}`, 'info');
+                    setTimeout(hideConnectionStatusBanner, 3000);
+
+                } else {
+                    alert(`Failed to stop test: ${data.error || 'Unknown error'}`);
+                }
+
+            } catch (error) {
+                console.error('Error stopping test:', error);
+                alert(`Error stopping test: ${error.message}`);
+            }
+        }
+
         async function executeTest(id) {
             const config = websiteConfigs.find(c => c.id === id);
             if (!config || !config.url) return;
@@ -652,54 +1798,42 @@
             renderAllCards();
             updateGlobalStatus();
 
-            let progress = 0;
-            const progressInterval = setInterval(() => {
-                progress += Math.random() * 15;
-                if (progress > 90) progress = 90;
-
-                let message = 'Initializing crawler...';
-                if (progress > 20) message = 'Loading page and analyzing content...';
-                if (progress > 40) message = 'Collecting page elements...';
-                if (progress > 60) message = 'Testing links, buttons, and images...';
-                if (progress > 80) message = 'Generating final report...';
-
-                updateProgress(id, Math.floor(progress), message);
-            }, 500);
-
             try {
-                const response = await fetch('/run-crawler-stream', {
+                // Start crawl session
+                const response = await fetch('/start-crawl', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        base_url: config.url,
-                        card_id: id
+                        base_url: config.url
                     })
                 });
 
                 const data = await response.json();
-                clearInterval(progressInterval);
 
-                if (response.ok) {
-                    config.status = 'success';
-                    config.report = data.report;
-                    config.lastTested = new Date().toISOString();
-                    config.issues = data.issues || [];
-                    updateProgress(id, 100, 'Testing completed successfully!');
-                    updateCardStatus(id, config.issues.length > 0 ? 'error' : 'success');
+                if (response.ok && data.session_id) {
+                    const sessionId = data.session_id;
+
+                    // Save session to localStorage
+                    saveSessionToStorage(id, sessionId, config.name);
+                    config.sessionId = sessionId;
+                    updateSessionStatusIndicator();
+
+                    // Start listening to progress via SSE
+                    listenToSessionProgress(id, sessionId);
+
                 } else {
                     config.status = 'error';
-                    config.report = `Error: ${data.error}`;
-                    config.issues = [{ type: 'System Error', description: data.error, url: config.url }];
-                    updateProgress(id, 0, 'Testing failed');
+                    config.report = `Error: ${data.error || 'Failed to start session'}`;
+                    config.issues = [{ type: 'System Error', description: data.error || 'Failed to start session', url: config.url }];
                     updateCardStatus(id, 'error');
                 }
             } catch (error) {
-                clearInterval(progressInterval);
                 config.status = 'error';
                 config.report = `Error: ${error.message}`;
                 config.issues = [{ type: 'Connection Error', description: error.message, url: config.url }];
-                updateProgress(id, 0, 'Testing failed');
                 updateCardStatus(id, 'error');
+                renderAllCards();
+                updateGlobalStatus();
             }
         }
 
@@ -774,7 +1908,7 @@
             return issues;
         }
 
-        async function runAllTests() {
+        async function runAllWebsiteTests() {
             const validConfigs = websiteConfigs.filter(c => c.url && c.name && c.name.trim() !== '');
             if (validConfigs.length === 0) {
                 alert('No valid websites configured.');
@@ -821,7 +1955,7 @@
                 }
                 updateSummaryStats();
                 updateGlobalStatus();
-                renderAllCards(); // Ensure button and overlay update
+                renderAllCards();
             }
         }
 
